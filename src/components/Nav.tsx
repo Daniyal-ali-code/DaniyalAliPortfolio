@@ -1,0 +1,116 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { sections } from "@/lib/sections";
+
+type Props = { onOpenPalette: () => void; base?: string };
+
+export default function Nav({ onOpenPalette, base = "" }: Props) {
+  const [active, setActive] = useState<string>("home");
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    const visible = new Map<string, number>();
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          visible.set(id, entry.intersectionRatio);
+          let best = active;
+          let bestRatio = -1;
+          visible.forEach((ratio, key) => {
+            if (ratio > bestRatio) { bestRatio = ratio; best = key; }
+          });
+          setActive(best);
+        },
+        { threshold: [0, 0.25, 0.5, 0.75], rootMargin: "-20% 0px -55% 0px" },
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+    return () => observers.forEach((o) => o.disconnect());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 border-b-2 border-line bg-ink/95">
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a href="#home" className="font-display text-lg font-black tracking-tight text-lime" aria-label="DANIYAL.EXE home">
+          DANIYAL.EXE
+        </a>
+
+        <ul className="hidden items-center gap-1 lg:flex">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a
+                href={`${base}#${s.id}`}
+                aria-current={active === s.id ? "location" : undefined}
+                className={`hud-label rounded px-2.5 py-1.5 transition-colors hover:text-lime ${active === s.id ? "bg-lime text-ink" : ""}`}
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="/settings"
+            className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime sm:inline-block"
+            aria-label="Settings"
+          >
+            Settings
+          </a>
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="hidden border-2 border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:border-cyan hover:text-text sm:block"
+            aria-label="Open command palette (Control or Command plus K)"
+          >
+            ⌘K / Ctrl+K
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="brut-btn border-2 px-3 py-1.5 text-xs lg:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="border-t-2 border-line bg-ink lg:hidden">
+          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2 p-4">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={`${base}#${s.id}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={active === s.id ? "location" : undefined}
+                  className="hud-label block border-2 border-line px-3 py-3 hover:border-lime"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto max-w-6xl px-4 pb-4">
+            <a href="/settings" onClick={() => setOpen(false)} className="hud-label block border-2 border-line px-3 py-3 hover:border-lime">Settings</a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
