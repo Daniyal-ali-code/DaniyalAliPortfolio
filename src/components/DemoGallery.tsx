@@ -1,6 +1,8 @@
 import Image from "next/image";
 
-const galleries = [
+type GalleryItem = { name: string; kind: string; summary: string; nodes: string[]; screenshot?: boolean; repo: string };
+
+const galleries: GalleryItem[] = [
   {
     name: "FixMyArea",
     kind: "Web application",
