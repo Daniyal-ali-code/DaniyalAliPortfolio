@@ -51,7 +51,7 @@ export default function GitHub() {
         {(repos ?? fallbackRepos).map((repo) => (
           <li key={"id" in repo ? repo.id : repo.slug}>
             <a href={"html_url" in repo ? repo.html_url : repo.repo} target="_blank" rel="noopener noreferrer" className="block h-full border-2 border-line bg-panel p-4 transition-colors hover:border-cyan">
-              <span className="break-all font-mono text-sm text-cyan">{"name" in repo ? repo.name : repo.repo.replace("https://github.com/", "")}</span>
+              <span className="break-all font-mono text-sm text-cyan">{repo.name}</span>
               <span className="mt-2 block text-sm text-muted">{"description" in repo ? (repo.description || "No description published.") : repo.status}</span>
               {"language" in repo && <span className="mt-3 block text-xs text-muted">{repo.language || "Language not specified"} · {repo.stargazers_count} stars</span>}
             </a>
