@@ -11,6 +11,8 @@ npm run dev          # http://localhost:3000
 
 ## Validate and build
 
+GitHub Actions runs the TypeScript check and production build for pushes and pull requests targeting `main`.
+
 ```bash
 npm run lint         # TypeScript type check (tsc --noEmit)
 npm run build        # production build
