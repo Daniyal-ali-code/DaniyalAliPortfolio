@@ -5,6 +5,7 @@ import Boot from "./Boot";
 import Nav from "./Nav";
 import CommandPalette from "./CommandPalette";
 import AudioBridge from "./AudioBridge";
+import PWARegistration from "./PWARegistration";
 
 type Props = { children: React.ReactNode; skipBoot?: boolean; base?: string };
 
@@ -34,6 +35,7 @@ export default function Shell({ children, skipBoot = false, base = "" }: Props) 
 
   return (
     <>
+      <PWARegistration />
       <AudioBridge />
       {!booted && <Boot onDone={onBooted} />}
       <Nav base={base} onOpenPalette={() => setPaletteOpen(true)} />

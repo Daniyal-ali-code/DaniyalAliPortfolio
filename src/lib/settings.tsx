@@ -4,6 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 export type Effects = "off" | "subtle" | "full";
 export type MotionPref = "system" | "reduce" | "full";
+export type Theme = "dark" | "light";
+export type ViewMode = "visual" | "recruiter";
 
 export type Settings = {
   sfx: boolean;
@@ -12,6 +14,8 @@ export type Settings = {
   musicVolume: number;
   effects: Effects;
   motion: MotionPref;
+  theme: Theme;
+  viewMode: ViewMode;
 };
 
 export const defaultSettings: Settings = {
@@ -21,6 +25,8 @@ export const defaultSettings: Settings = {
   musicVolume: 0.35,
   effects: "full",
   motion: "system",
+  theme: "dark",
+  viewMode: "visual",
 };
 
 const STORAGE_KEY = "daniyal-portfolio-settings";
@@ -43,7 +49,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setSettings({ ...defaultSettings, ...JSON.parse(raw) });
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<Settings>;
+        setSettings({ ...defaultSettings, ...parsed });
+      }
     } catch {
       /* ignore corrupt storage */
     }
@@ -69,7 +78,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.motion = reduced ? "reduce" : "full";
     document.documentElement.dataset.effects = settings.effects;
-  }, [reduced, settings.effects]);
+    document.documentElement.dataset.theme = settings.theme;
+    document.documentElement.dataset.view = settings.viewMode;
+  }, [reduced, settings.effects, settings.theme, settings.viewMode]);
 
   const update = useCallback((patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch })), []);
   const reset = useCallback(() => setSettings(defaultSettings), []);

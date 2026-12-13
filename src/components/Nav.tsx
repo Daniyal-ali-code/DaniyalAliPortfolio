@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { sections } from "@/lib/sections";
+import { useSettings } from "@/lib/settings";
 
 type Props = { onOpenPalette: () => void; base?: string };
 
 export default function Nav({ onOpenPalette, base = "" }: Props) {
   const [active, setActive] = useState<string>("home");
   const [open, setOpen] = useState(false);
+  const { settings, update } = useSettings();
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -42,8 +44,8 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-line bg-ink/95">
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <header className="sticky top-0 z-50 border-b-2 border-line bg-ink/95 backdrop-blur">
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <a href="#home" className="font-display text-lg font-black tracking-tight text-lime" aria-label="DANIYAL.EXE home">
           DANIYAL.EXE
         </a>
@@ -51,11 +53,8 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
         <ul className="hidden items-center gap-1 lg:flex">
           {sections.map((s) => (
             <li key={s.id}>
-              <a
-                href={`${base}#${s.id}`}
-                aria-current={active === s.id ? "location" : undefined}
-                className={`hud-label rounded px-2.5 py-1.5 transition-colors hover:text-lime ${active === s.id ? "bg-lime text-ink" : ""}`}
-              >
+              <a href={`${base}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
+                className={`hud-label rounded px-2.5 py-1.5 transition-colors hover:text-lime ${active === s.id ? "bg-lime text-ink" : ""}`}>
                 {s.label}
               </a>
             </li>
@@ -63,30 +62,20 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href="/settings"
-            className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime sm:inline-block"
-            aria-label="Settings"
-          >
-            Settings
-          </a>
-          <button
-            type="button"
-            onClick={onOpenPalette}
+          <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
+            aria-pressed={settings.viewMode === "recruiter"} className="nav-utility">
+            {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
+          </button>
+          <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })}
+            aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility">
+            {settings.theme === "dark" ? "Light" : "Dark"}
+          </button>
+          <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime sm:inline-block" aria-label="Settings">Settings</a>
+          <button type="button" onClick={onOpenPalette}
             className="hidden border-2 border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:border-cyan hover:text-text sm:block"
-            aria-label="Open command palette (Control or Command plus K)"
-          >
-            ⌘K / Ctrl+K
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="brut-btn border-2 px-3 py-1.5 text-xs lg:hidden"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
+            aria-label="Open command palette (Control or Command plus K)">⌘K / Ctrl+K</button>
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
+            className="brut-btn border-2 px-3 py-1.5 text-xs lg:hidden">{open ? "Close" : "Menu"}</button>
         </div>
       </nav>
 
@@ -94,20 +83,19 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
         <div id="mobile-menu" className="border-t-2 border-line bg-ink lg:hidden">
           <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2 p-4">
             {sections.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={`${base}#${s.id}`}
-                  onClick={() => setOpen(false)}
-                  aria-current={active === s.id ? "location" : undefined}
-                  className="hud-label block border-2 border-line px-3 py-3 hover:border-lime"
-                >
-                  {s.label}
-                </a>
-              </li>
+              <li key={s.id}><a href={`${base}#${s.id}`} onClick={() => setOpen(false)}
+                aria-current={active === s.id ? "location" : undefined}
+                className="hud-label block border-2 border-line px-3 py-3 hover:border-lime">{s.label}</a></li>
             ))}
           </ul>
-          <div className="mx-auto max-w-6xl px-4 pb-4">
-            <a href="/settings" onClick={() => setOpen(false)} className="hud-label block border-2 border-line px-3 py-3 hover:border-lime">Settings</a>
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-4 pb-4">
+            <a href="/settings" onClick={() => setOpen(false)} className="hud-label border-2 border-line px-3 py-3 hover:border-lime">Settings</a>
+            <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })} className="hud-label border-2 border-line px-3 py-3 text-left hover:border-lime">
+              {settings.viewMode === "visual" ? "Recruiter mode" : "Visual mode"}
+            </button>
+            <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })} className="hud-label border-2 border-line px-3 py-3 text-left hover:border-lime">
+              Switch to {settings.theme === "dark" ? "light" : "dark"}
+            </button>
           </div>
         </div>
       )}

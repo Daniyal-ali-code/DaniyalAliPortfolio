@@ -1,50 +1,61 @@
 # Daniyal Ali — DANIYAL.EXE Portfolio
 
-Single-page portfolio built with Next.js (App Router), React, TypeScript and Tailwind CSS 4.
-All content lives in `src/data/`, so updating facts never requires touching components.
+A responsive, installable portfolio built with Next.js App Router, React, TypeScript and Tailwind CSS 4. The original cyberpunk interface remains the default; visitors can switch to a simplified recruiter view and light theme.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev          # http://localhost:3000
 ```
 
-## Build and check
+## Validate and build
+
+GitHub Actions runs the TypeScript check and production build for pushes and pull requests targeting `main`.
 
 ```bash
-npm run build        # production build
 npm run lint         # TypeScript type check (tsc --noEmit)
+npm run build        # production build
 npm run start        # serve the production build
 ```
+
+## Features
+
+- Cyberpunk visual mode and a clean recruiter-focused view.
+- Persistent light/dark theme preference and visual settings.
+- Responsive navigation, project cards, filters and case-study dossiers.
+- Project search by name, technology and description; category, status and type filters.
+- Public GitHub repository and recent push activity fetched from GitHub's unauthenticated API, with a static verified-project fallback.
+- A project media gallery with an authentic FixMyArea screenshot and concise architecture summaries.
+- Installable PWA manifest, custom SVG icon and offline fallback page.
+- Reduced-motion support, keyboard-accessible controls and no fake visitor counts or testimonials.
 
 ## Project structure
 
 ```
 src/
-├── app/            layout, page, global styles, sitemap, robots
-├── components/     sections, navigation, command palette, terminal, boot sequence
-├── data/           profile, skills, projects, experience, achievements (single source of truth)
-└── lib/            section list and command palette commands
-public/projects/    real screenshots taken from the FixMyArea repository
+├── app/             Next.js routes, metadata, manifest and offline page
+├── components/      Portfolio sections, recruiter view, gallery and PWA registration
+├── data/            Profile, skills, projects, experience and achievements
+└── lib/             Settings and shared utilities
+public/
+├── icon.svg         PWA icon
+├── sw.js            Service worker
+└── projects/        Verified project screenshots
 ```
 
-## Before deploying
+## Content and media integrity
 
-1. **Set the real site URL.** `src/app/layout.tsx` and `src/app/sitemap.ts` / `robots.ts` use
-   `https://daniyal-ali.vercel.app` as a placeholder. Replace it with the real domain.
-2. **Add a resume** only when an updated PDF exists. The resume button is intentionally omitted until then.
-3. **Re-verify** the Vercel links for FixMyArea and Gatekeeper, which could not be reached from the build environment.
+- Resume download is intentionally not enabled until a current, verified PDF is supplied.
+- Only the FixMyArea screenshot is currently available in the repository. Other project screenshots, demo videos and before/after captures are not fabricated; add verified assets under `public/projects/` when available.
+- The architecture summaries are conceptual descriptions based on the project dossiers, not generated screenshots or live telemetry.
+- GitHub activity is fetched from the public API. Rate limits or network failures fall back to the locally maintained project list.
+- The "Now building" section is derived from projects marked `In Development` in `src/data/projects.ts`, so it does not invent progress updates.
 
-## Deploy to Vercel
+## Update content
 
-Import the repository (or this folder) into Vercel. The framework preset is detected as Next.js.
-No environment variables are required, because the site has no backend and stores no secrets.
+Edit the source-of-truth files in `src/data/`. Keep project status, roles, technologies and achievements accurate. Add new media only after checking that it depicts the actual project.
 
-## Content rules followed
+## Deploy
 
-- Only verified facts are shown. Project status labels are Live, Course project, Team project, or In Development.
-- Course work (Gatekeeper, Process Management Simulator) is labelled as coursework.
-- Team work is credited to the team (Gestify with Ayesha Zafar, Food Recipe App with Rafay and Muiz).
-- The IEEE InnovateX result is presented as a team achievement.
-- No GitHub or API data is fetched, so nothing depends on rate limits or tokens.
+Import this repository into Vercel. The framework preset is Next.js; no environment variables are required. The service worker is registered only in browsers that support it.
