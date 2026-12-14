@@ -46,12 +46,32 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-line bg-ink/95 backdrop-blur">
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <a href="#home" className="font-display text-lg font-black tracking-tight text-lime" aria-label="DANIYAL.EXE home">
-          DANIYAL.EXE
-        </a>
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3">
+        <div className="flex w-full items-center justify-between gap-3">
+          <a href="#home" className="shrink-0 font-display text-lg font-black tracking-tight text-lime" aria-label="DANIYAL.EXE home">
+            DANIYAL.EXE
+          </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+          <div className="flex shrink-0 items-center justify-end gap-2">
+            <ResumeDownload compact />
+            <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
+              aria-pressed={settings.viewMode === "recruiter"} className="nav-utility hidden sm:inline-flex">
+              {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
+            </button>
+            <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })}
+              aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility hidden sm:inline-flex">
+              {settings.theme === "dark" ? "Light" : "Dark"}
+            </button>
+            <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime lg:inline-block" aria-label="Settings">Settings</a>
+            <button type="button" onClick={onOpenPalette}
+              className="hidden border-2 border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:border-cyan hover:text-text xl:block"
+              aria-label="Open command palette (Control or Command plus K)">⌘K / Ctrl+K</button>
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
+              className="brut-btn border-2 px-3 py-1.5 text-xs lg:hidden">{open ? "Close" : "Menu"}</button>
+          </div>
+        </div>
+
+        <ul className="hidden w-full items-center justify-center gap-1 border-t border-line/70 pt-2 lg:flex">
           {sections.map((s) => (
             <li key={s.id}>
               <a href={`${base}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
@@ -61,24 +81,6 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
             </li>
           ))}
         </ul>
-
-        <div className="flex items-center gap-2">
-          <ResumeDownload compact />
-          <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
-            aria-pressed={settings.viewMode === "recruiter"} className="nav-utility hidden sm:inline-flex">
-            {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
-          </button>
-          <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })}
-            aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility hidden sm:inline-flex">
-            {settings.theme === "dark" ? "Light" : "Dark"}
-          </button>
-          <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime sm:inline-block" aria-label="Settings">Settings</a>
-          <button type="button" onClick={onOpenPalette}
-            className="hidden border-2 border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:border-cyan hover:text-text sm:block"
-            aria-label="Open command palette (Control or Command plus K)">⌘K / Ctrl+K</button>
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
-            className="brut-btn border-2 px-3 py-1.5 text-xs lg:hidden">{open ? "Close" : "Menu"}</button>
-        </div>
       </nav>
 
       {open && (
