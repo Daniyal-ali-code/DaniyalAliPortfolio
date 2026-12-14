@@ -64,8 +64,12 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
             </button>
             <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime lg:inline-block" aria-label="Settings">Settings</a>
             <button type="button" onClick={onOpenPalette}
-              className="hidden border-2 border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:border-cyan hover:text-text xl:block"
-              aria-label="Open command palette (Control or Command plus K)">⌘K / Ctrl+K</button>
+              className="hidden items-center gap-2 border-2 border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-cyan hover:text-text xl:inline-flex"
+              aria-label="Open search and quick actions (Control or Command plus K)"
+              title="Search portfolio sections and run quick actions">
+              <span>Search &amp; quick actions</span>
+              <kbd className="border border-line px-1.5 py-0.5 text-[0.65rem] text-text">Ctrl K</kbd>
+            </button>
             <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
               className="brut-btn border-2 px-3 py-1.5 text-xs xl:hidden">{open ? "Close" : "Menu"}</button>
           </div>
