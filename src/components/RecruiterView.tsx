@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { achievements } from "@/data/achievements";
 import { skills } from "@/data/skills";
+import ResumeDownload from "./ResumeDownload";
 
 export default function RecruiterView() {
   const featured = projects.filter((project) => project.featured).slice(0, 4);
@@ -13,7 +14,8 @@ export default function RecruiterView() {
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">{profile.name}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{profile.intro}</p>
         <p className="mt-3 text-sm text-muted">{profile.location} · {profile.university} · {profile.degree}</p>
-        <div className="mt-6 flex flex-wrap gap-3 text-sm">
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+          <ResumeDownload />
           <a className="recruiter-link" href={`mailto:${profile.email}`}>{profile.email}</a>
           <a className="recruiter-link" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
           <a className="recruiter-link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { sections } from "@/lib/sections";
 import { useSettings } from "@/lib/settings";
+import ResumeDownload from "./ResumeDownload";
 
 type Props = { onOpenPalette: () => void; base?: string };
 
@@ -62,12 +63,13 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ResumeDownload compact />
           <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
-            aria-pressed={settings.viewMode === "recruiter"} className="nav-utility">
+            aria-pressed={settings.viewMode === "recruiter"} className="nav-utility hidden sm:inline-flex">
             {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
           </button>
           <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })}
-            aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility">
+            aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility hidden sm:inline-flex">
             {settings.theme === "dark" ? "Light" : "Dark"}
           </button>
           <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime sm:inline-block" aria-label="Settings">Settings</a>
@@ -89,6 +91,7 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
             ))}
           </ul>
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-4 pb-4">
+            <div className="col-span-2"><ResumeDownload /></div>
             <a href="/settings" onClick={() => setOpen(false)} className="hud-label border-2 border-line px-3 py-3 hover:border-lime">Settings</a>
             <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })} className="hud-label border-2 border-line px-3 py-3 text-left hover:border-lime">
               {settings.viewMode === "visual" ? "Recruiter mode" : "Visual mode"}
