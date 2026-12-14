@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { sections } from "@/lib/sections";
 import { useSettings } from "@/lib/settings";
-import ResumeDownload from "./ResumeDownload";
 
 type Props = { onOpenPalette: () => void; base?: string };
 
@@ -52,7 +51,6 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
         </a>
 
         <div className="col-start-2 row-start-1 flex shrink-0 items-center justify-end gap-2">
-          <ResumeDownload compact />
           <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
             aria-pressed={settings.viewMode === "recruiter"} className="nav-utility hidden sm:inline-flex">
             {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
@@ -73,7 +71,7 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
             className="brut-btn border-2 px-3 py-1.5 text-xs xl:hidden">{open ? "Close" : "Menu"}</button>
         </div>
 
-        <ul className="col-start-2 row-start-2 hidden w-full items-center justify-center gap-1 border-t border-line/70 pt-2 lg:flex">
+        <ul className="col-start-2 row-start-2 hidden w-full items-center justify-end gap-1 border-t border-line/70 pt-2 lg:flex">
           {sections.map((s) => (
             <li key={s.id}>
               <a href={`${base}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
@@ -95,7 +93,6 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
             ))}
           </ul>
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-4 pb-4">
-            <div className="col-span-2"><ResumeDownload /></div>
             <a href="/settings" onClick={() => setOpen(false)} className="hud-label border-2 border-line px-3 py-3 hover:border-lime">Settings</a>
             <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })} className="hud-label border-2 border-line px-3 py-3 text-left hover:border-lime">
               {settings.viewMode === "visual" ? "Recruiter mode" : "Visual mode"}
