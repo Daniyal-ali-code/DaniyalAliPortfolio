@@ -46,36 +46,34 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-line bg-ink/95 backdrop-blur">
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3">
-        <div className="flex w-full items-center justify-between gap-3">
-          <a href="#home" className="shrink-0 font-display text-lg font-black tracking-tight text-lime" aria-label="DANIYAL.EXE home">
-            DANIYAL.EXE
-          </a>
+      <nav aria-label="Primary" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid-cols-[auto_minmax(0,1fr)]">
+        <a href={`${base}#home`} className="row-start-1 shrink-0 self-center font-display text-2xl font-black tracking-tight text-lime sm:text-3xl lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:text-4xl" aria-label="DANIYAL.EXE home">
+          DANIYAL.EXE
+        </a>
 
-          <div className="flex shrink-0 items-center justify-end gap-2">
-            <ResumeDownload compact />
-            <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
-              aria-pressed={settings.viewMode === "recruiter"} className="nav-utility hidden sm:inline-flex">
-              {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
-            </button>
-            <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })}
-              aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility hidden sm:inline-flex">
-              {settings.theme === "dark" ? "Light" : "Dark"}
-            </button>
-            <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime lg:inline-block" aria-label="Settings">Settings</a>
-            <button type="button" onClick={onOpenPalette}
-              className="hidden items-center gap-2 border-2 border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-cyan hover:text-text xl:inline-flex"
-              aria-label="Open search and quick actions (Control or Command plus K)"
-              title="Search portfolio sections and run quick actions">
-              <span>Search &amp; quick actions</span>
-              <kbd className="border border-line px-1.5 py-0.5 text-[0.65rem] text-text">Ctrl K</kbd>
-            </button>
-            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
-              className="brut-btn border-2 px-3 py-1.5 text-xs xl:hidden">{open ? "Close" : "Menu"}</button>
-          </div>
+        <div className="col-start-2 row-start-1 flex shrink-0 items-center justify-end gap-2">
+          <ResumeDownload compact />
+          <button type="button" onClick={() => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" })}
+            aria-pressed={settings.viewMode === "recruiter"} className="nav-utility hidden sm:inline-flex">
+            {settings.viewMode === "recruiter" ? "Visual mode" : "Recruiter mode"}
+          </button>
+          <button type="button" onClick={() => update({ theme: settings.theme === "dark" ? "light" : "dark" })}
+            aria-label={settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="nav-utility hidden sm:inline-flex">
+            {settings.theme === "dark" ? "Light" : "Dark"}
+          </button>
+          <a href="/settings" className="hud-label hidden rounded px-2.5 py-1.5 hover:text-lime lg:inline-block" aria-label="Settings">Settings</a>
+          <button type="button" onClick={onOpenPalette}
+            className="hidden items-center gap-2 border-2 border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-cyan hover:text-text xl:inline-flex"
+            aria-label="Open search and quick actions (Control or Command plus K)"
+            title="Search portfolio sections and run quick actions">
+            <span>Search &amp; quick actions</span>
+            <kbd className="border border-line px-1.5 py-0.5 text-[0.65rem] text-text">Ctrl K</kbd>
+          </button>
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
+            className="brut-btn border-2 px-3 py-1.5 text-xs xl:hidden">{open ? "Close" : "Menu"}</button>
         </div>
 
-        <ul className="hidden w-full items-center justify-center gap-1 border-t border-line/70 pt-2 lg:flex">
+        <ul className="col-start-2 row-start-2 hidden w-full items-center justify-center gap-1 border-t border-line/70 pt-2 lg:flex">
           {sections.map((s) => (
             <li key={s.id}>
               <a href={`${base}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
