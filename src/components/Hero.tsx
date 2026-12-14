@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import Terminal from "./Terminal";
+import ResumeDownload from "./ResumeDownload";
 import Magnetic from "./Magnetic";
 import { useSettings } from "@/lib/settings";
 
@@ -46,7 +47,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="reveal" style={{ animationDelay: "150ms" }}>
+      <div className="reveal flex flex-col items-end gap-8 lg:pt-8" style={{ animationDelay: "150ms" }}>
+        <ResumeDownload />
         <Terminal />
       </div>
     </section>
