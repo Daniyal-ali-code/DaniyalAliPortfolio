@@ -67,7 +67,7 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
               className="hidden border-2 border-line px-2.5 py-1.5 font-mono text-xs text-muted hover:border-cyan hover:text-text xl:block"
               aria-label="Open command palette (Control or Command plus K)">⌘K / Ctrl+K</button>
             <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu"
-              className="brut-btn border-2 px-3 py-1.5 text-xs lg:hidden">{open ? "Close" : "Menu"}</button>
+              className="brut-btn border-2 px-3 py-1.5 text-xs xl:hidden">{open ? "Close" : "Menu"}</button>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export default function Nav({ onOpenPalette, base = "" }: Props) {
           {sections.map((s) => (
             <li key={s.id}>
               <a href={`${base}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
-                className={`hud-label rounded px-2.5 py-1.5 transition-colors hover:text-lime ${active === s.id ? "bg-lime text-ink" : ""}`}>
+                className={`hud-label rounded px-1.5 py-1.5 text-[0.65rem] tracking-[0.1em] transition-colors hover:text-lime ${active === s.id ? "bg-lime text-ink" : ""}`}>
                 {s.label}
               </a>
             </li>
