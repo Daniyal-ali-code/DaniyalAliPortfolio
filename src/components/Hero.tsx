@@ -36,7 +36,7 @@ export default function Hero() {
           {typed}<span className="cursor-blink">_</span>
         </p>
         <p className="hud-label mt-5 text-muted">{profile.positioning}</p>
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 lg:flex-nowrap">
           <Magnetic><a href="#contact" className="brut-btn brut-btn-primary justify-center">Contact me</a></Magnetic>
           <Magnetic><a href="#projects" className="brut-btn justify-center">View projects</a></Magnetic>
           <Magnetic><a href={profile.github} target="_blank" rel="noopener noreferrer" className="brut-btn justify-center">GitHub ↗<span className="sr-only"> (opens in new tab)</span></a></Magnetic>
