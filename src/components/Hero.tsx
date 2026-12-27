@@ -27,15 +27,10 @@ export default function Hero() {
     <section id="home" aria-labelledby="hero-title" className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
       <div className="reveal">
         <p className="hud-label mb-5">{profile.location} · {profile.university}</p>
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
-          <h1 id="hero-title" className="section-title min-w-0 flex-1 text-[clamp(2.6rem,8vw,6rem)]">
-            Building <span className="text-lime">software.</span>
-            <br />Solving real<br />problems.
-          </h1>
-          <div className="shrink-0 lg:pt-1">
-            <ResumeDownload />
-          </div>
-        </div>
+        <h1 id="hero-title" className="section-title text-[clamp(2.6rem,8vw,6rem)]">
+          Building <span className="text-lime">software.</span>
+          <br />Solving real<br />problems.
+        </h1>
         <p className="mt-6 max-w-xl text-lg text-muted">{profile.intro}</p>
         <p className="mt-3 font-mono text-sm text-cyan" aria-live="off">
           {typed}<span className="cursor-blink">_</span>
@@ -48,7 +43,8 @@ export default function Hero() {
           <Magnetic><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="brut-btn">LinkedIn ↗<span className="sr-only"> (opens in new tab)</span></a></Magnetic>
         </div>
       </div>
-      <div className="reveal flex flex-col items-center gap-3 lg:items-end lg:pt-8" style={{ animationDelay: "150ms" }}>
+      <div className="reveal flex flex-col items-end gap-5 lg:pt-8" style={{ animationDelay: "150ms" }}>
+        <ResumeDownload />
         <Terminal />
       </div>
     </section>
