@@ -5,12 +5,12 @@ import { profile } from "@/data/profile";
 import Terminal from "./Terminal";
 import ResumeDownload from "./ResumeDownload";
 import Magnetic from "./Magnetic";
+import Avatar from "./Avatar";
 import { useSettings } from "@/lib/settings";
 
 export default function Hero() {
   const [typed, setTyped] = useState("");
   const full = "Hi, I'm Daniyal. Scroll down or type 'help' below.";
-
   const { reduced } = useSettings();
 
   useEffect(() => {
@@ -22,12 +22,14 @@ export default function Hero() {
       if (i >= full.length) clearInterval(id);
     }, 28);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced]);
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-16 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+    <section id="home" aria-labelledby="hero-title" className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
       <div className="reveal">
+        <div className="mb-8">
+          <ResumeDownload />
+        </div>
         <p className="hud-label mb-5">{profile.location} · {profile.university}</p>
         <h1 id="hero-title" className="section-title text-[clamp(2.6rem,8vw,6rem)]">
           Building <span className="text-lime">software.</span>
@@ -38,7 +40,6 @@ export default function Hero() {
           {typed}<span className="cursor-blink">_</span>
         </p>
         <p className="hud-label mt-6 text-muted">{profile.positioning}</p>
-
         <div className="mt-8 flex flex-wrap gap-4">
           <Magnetic><a href="#contact" className="brut-btn brut-btn-primary">Contact me</a></Magnetic>
           <Magnetic><a href="#projects" className="brut-btn">View projects</a></Magnetic>
@@ -46,9 +47,8 @@ export default function Hero() {
           <Magnetic><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="brut-btn">LinkedIn ↗<span className="sr-only"> (opens in new tab)</span></a></Magnetic>
         </div>
       </div>
-
-      <div className="reveal flex flex-col items-end gap-8 lg:pt-8" style={{ animationDelay: "150ms" }}>
-        <ResumeDownload />
+      <div className="reveal flex flex-col items-center gap-3 lg:items-end lg:pt-8" style={{ animationDelay: "150ms" }}>
+        <Avatar />
         <Terminal />
       </div>
     </section>
