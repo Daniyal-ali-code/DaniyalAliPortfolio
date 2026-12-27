@@ -38,7 +38,7 @@ export default function Shell({ children, skipBoot = false, base = "" }: Props) 
       <PWARegistration />
       <AudioBridge />
       {!booted && <Boot onDone={onBooted} />}
-      <Nav base={base} onOpenPalette={() => setPaletteOpen(true)} />
+      <Nav base={base} />
       <main id="main">{children}</main>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </>
