@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { sections } from "@/lib/sections";
 import { useSettings } from "@/lib/settings";
 
@@ -48,12 +49,12 @@ export default function Nav({ base = "" }: Props) {
     root.style.setProperty("--theme-origin-x", `${rect.left + rect.width / 2}px`);
     root.style.setProperty("--theme-origin-y", `${rect.top + rect.height / 2}px`);
 
-    const startViewTransition = (document as Document & {
+    const transitionDocument = document as Document & {
       startViewTransition?: (callback: () => void) => { finished: Promise<void> };
-    }).startViewTransition;
+    };
 
-    if (settings.motion !== "reduce" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && startViewTransition) {
-      startViewTransition(() => update({ theme: nextTheme }));
+    if (settings.motion !== "reduce" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && transitionDocument.startViewTransition) {
+      transitionDocument.startViewTransition(() => flushSync(() => update({ theme: nextTheme })));
     } else {
       update({ theme: nextTheme });
     }
