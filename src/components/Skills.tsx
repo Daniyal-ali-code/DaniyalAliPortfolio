@@ -46,10 +46,10 @@ export default function Skills() {
                 type="button"
                 onClick={() => setSelected(s)}
                 aria-pressed={selected?.id === s.id}
-                className={`group w-full border-2 bg-panel p-4 text-left transition-all hover:-translate-y-0.5 hover:border-lime ${selected?.id === s.id ? "border-lime shadow-[5px_5px_0_0_var(--color-lime)]" : "border-line"}`}
+                className={`flex h-32 w-full flex-col justify-between border-2 bg-panel p-4 text-left transition-all hover:-translate-y-0.5 hover:border-lime ${selected?.id === s.id ? "border-lime shadow-[5px_5px_0_0_var(--color-lime)]" : "border-line"}`}
               >
-                <span className="block font-display text-lg font-black uppercase">{s.name}</span>
-                <span className="mt-2 flex items-center justify-between gap-2">
+                <span className="flex h-14 items-center font-display text-lg font-black uppercase leading-7">{s.name}</span>
+                <span className="flex items-center justify-between gap-2">
                   <span className="tag inline-flex h-7 w-28 shrink-0 items-center justify-center whitespace-nowrap text-center">{s.category}</span>
                   <span className={`inline-flex h-7 w-28 shrink-0 items-center justify-center whitespace-nowrap border-2 px-1.5 text-center font-mono text-[0.62rem] uppercase ${levelStyle[s.level]}`}>{s.level}</span>
                 </span>
