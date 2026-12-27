@@ -106,7 +106,7 @@ export default function Projects() {
                 {project.image ? (
                   <div className="relative mb-5 aspect-video w-full overflow-hidden border-2 border-line"><Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.name}`} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover object-top" /></div>
                 ) : (
-                  <div aria-label={`${categoryName} project visual for ${project.name}`} className="relative mb-5 flex aspect-video w-full flex-col justify-between overflow-hidden border-2 border-line bg-panel-2 p-4 sm:p-5">
+                  <div role="img" aria-label={`${categoryName} project visual for ${project.name}`} className="relative mb-5 flex aspect-video w-full flex-col justify-between overflow-hidden border-2 border-line bg-panel-2 p-4 sm:p-5">
                     <span className="absolute inset-0 opacity-30" aria-hidden="true" style={{ backgroundImage: "linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
                     <div className="relative flex items-center justify-between gap-2"><span className="hud-label">{categoryName}</span><span className="font-mono text-[0.65rem] text-muted">PROJECT / {project.slug.toUpperCase()}</span></div>
                     <div className="relative"><p className="font-display text-2xl font-black uppercase leading-tight text-text sm:text-3xl">{project.name}</p><p className="mt-2 max-w-lg font-mono text-xs text-muted">{project.tags.slice(0, 3).join(" · ")}</p></div>
