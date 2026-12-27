@@ -13,6 +13,14 @@
   --font-display: "Arial Black", "Helvetica Neue", sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-display: clamp(2.25rem, 6vw, 4.5rem);
+  --text-heading: clamp(1.5rem, 3vw, 2rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --space-section: 5rem;
+  --space-section-mobile: 4rem;
+  --shadow-card: 8px 8px 0 0 var(--color-lime);
+  --shadow-button: 5px 5px 0 0 var(--color-text);
 }
 
 @layer base {
@@ -33,12 +41,12 @@
   .brut-card {
     background: var(--color-panel);
     border: 3px solid var(--color-text);
-    box-shadow: 8px 8px 0 0 var(--color-lime);
+    box-shadow: var(--shadow-card);
   }
   .brut-btn {
     display: inline-flex; align-items: center; gap: 0.5rem;
     border: 3px solid var(--color-text);
-    box-shadow: 5px 5px 0 0 var(--color-text);
+    box-shadow: var(--shadow-button);
     padding: 0.65rem 1.1rem;
     font-family: var(--font-mono);
     font-weight: 700;
@@ -59,7 +67,7 @@
   .section-title {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-size: var(--text-display);
     line-height: 0.95;
     text-transform: uppercase;
     letter-spacing: -0.02em;
@@ -86,7 +94,8 @@
 }
 
 /* Interactive effects: tilt glare and magnetic pull. Disabled by settings and reduced motion. */
-.tilt { position: relative; transition: transform 220ms ease-out; will-change: transform; }
+.tilt { position: relative; transition: transform 220ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .tilt { will-change: transform; } }
 .tilt::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   transition: opacity 200ms ease;
@@ -98,6 +107,8 @@ html[data-effects="off"] .tilt::after { display: none; }
 html[data-effects="off"] .tilt, html[data-effects="off"] .magnetic { transition: none; }
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; }
 html[data-motion="reduce"] .tilt, html[data-motion="reduce"] .magnetic { transform: none !important; }
+html[data-motion="reduce"] .tilt::after { display: none !important; }
+@media (hover: none), (pointer: coarse) { .tilt::after { display: none; } .tilt { will-change: auto; } }
 
 /* Theme variables: dark remains the default visual identity. */
 html[data-theme="light"] {
@@ -138,6 +149,7 @@ html[data-view="recruiter"] .brut-btn { box-shadow: none; }
   .brut-card { box-shadow: 4px 4px 0 0 var(--color-lime); }
   .brut-btn { max-width: 100%; padding: .6rem .8rem; font-size: .72rem; }
   .section-title { overflow-wrap: anywhere; }
+  :root { --space-section: var(--space-section-mobile); }
   header nav { align-items: center; }
 }
 
