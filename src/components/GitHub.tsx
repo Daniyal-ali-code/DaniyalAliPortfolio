@@ -5,27 +5,28 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 type Repo = { id: number; name: string; html_url: string; description: string | null; language: string | null; stargazers_count: number; updated_at: string; fork: boolean };
-
-function repoKey(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
+type PushEvent = { id: string; type: string; repo: { name: string }; created_at: string; payload?: { commits?: { message: string }[] } };
 
 export default function GitHub() {
   const [repos, setRepos] = useState<Repo[] | null>(null);
+  const [events, setEvents] = useState<PushEvent[] | null>(null);
   const [state, setState] = useState<"loading" | "live" | "fallback">("loading");
 
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch("https://api.github.com/users/Daniyal-ali-code/repos?sort=updated&per_page=100&type=owner", {
-          signal: controller.signal,
-          headers: { Accept: "application/vnd.github+json" },
-        });
-        if (!response.ok) throw new Error("GitHub repository request unavailable");
-        const data = await response.json() as Repo[];
-        const curatedNames = new Set(projects.map((project) => repoKey(project.repo.split("/").pop() ?? "")));
-        setRepos(data.filter((repo) => !repo.fork && Boolean(repo.description?.trim()) && curatedNames.has(repoKey(repo.name))));
+        const [repoResponse, eventResponse] = await Promise.all([
+          fetch("https://api.github.com/users/Daniyal-ali-code/repos?sort=updated&per_page=8&type=owner", { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } }),
+          fetch("https://api.github.com/users/Daniyal-ali-code/events/public?per_page=20", { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } }),
+        ]);
+        if (!repoResponse.ok) throw new Error("GitHub repository request unavailable");
+        const repoData = await repoResponse.json() as Repo[];
+        setRepos(repoData.filter((repo) => !repo.fork).slice(0, 6));
+        if (eventResponse.ok) {
+          const eventData = await eventResponse.json() as PushEvent[];
+          setEvents(eventData.filter((event) => event.type === "PushEvent").slice(0, 5));
+        } else setEvents([]);
         setState("live");
       } catch {
         if (!controller.signal.aborted) setState("fallback");
@@ -35,50 +36,47 @@ export default function GitHub() {
     return () => controller.abort();
   }, []);
 
-  const curatedProjects = projects.filter((project) => project.featured).slice(0, 6);
+  const fallbackRepos = projects.slice(0, 6);
+  const building = projects.filter((project) => project.status === "In Development");
 
   return (
-    <section id="github" aria-labelledby="github-title" className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <p className="hud-label">06 / Developer activity</p>
-      <h2 id="github-title" className="section-title mt-3">GitHub activity</h2>
-      <p className="mt-4 max-w-2xl text-muted">A curated view of public repositories. Projects without a published repository description are kept out of this feed.</p>
+    <section id="github" aria-labelledby="github-title" className="mx-auto max-w-6xl px-4 py-20">
+      <p className="hud-label">06 / Developer activity</p><h2 id="github-title" className="section-title mt-3">GitHub activity</h2>
+      <p className="mt-4 max-w-2xl text-muted">Public repository data is loaded directly from GitHub. If its API is unavailable or rate-limited, the verified project list remains available below.</p>
       <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-mono text-muted" aria-live="polite">
         <span className={`h-2.5 w-2.5 rounded-full ${state === "live" ? "bg-lime" : state === "fallback" ? "bg-magenta" : "bg-cyan"}`} />
-        {state === "loading" ? "Loading curated repositories…" : state === "live" ? "Curated public repositories" : "GitHub data unavailable — showing selected portfolio projects"}
+        {state === "loading" ? "Fetching public GitHub data…" : state === "live" ? "Live public GitHub data" : "GitHub API unavailable — showing verified portfolio projects"}
       </div>
-
-      {state === "loading" ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading repositories">
-          {Array.from({ length: 3 }, (_, index) => <li key={index} aria-hidden="true" className="h-32 animate-pulse border-2 border-line bg-panel p-4"><div className="h-4 w-2/3 bg-panel-2" /><div className="mt-4 h-3 w-full bg-panel-2" /><div className="mt-2 h-3 w-1/2 bg-panel-2" /></li>)}
-        </ul>
-      ) : state === "live" && repos?.length ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {repos.map((repo) => (
-            <li key={repo.id}>
-              <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="block h-full border-2 border-line bg-panel p-4 transition-colors hover:border-cyan focus-visible:border-cyan">
-                <span className="break-all font-mono text-sm text-cyan">{repo.name}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-muted">{repo.description}</span>
-                <span className="mt-3 block text-xs text-muted">{repo.language || "Language not specified"} · {repo.stargazers_count} stars</span>
-                <span className="mt-2 block font-mono text-[0.65rem] text-muted">Updated {new Date(repo.updated_at).toLocaleDateString()}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {curatedProjects.map((project) => (
-            <li key={project.slug}>
-              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="block h-full border-2 border-line bg-panel p-4 transition-colors hover:border-cyan">
-                <span className="break-all font-mono text-sm text-cyan">{project.name}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-muted">{project.tagline}</span>
-                <span className="mt-3 block text-xs text-muted">{project.tags.slice(0, 4).join(" · ")}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {(repos ?? fallbackRepos).map((repo) => (
+          <li key={"id" in repo ? repo.id : repo.slug}>
+            <a href={"html_url" in repo ? repo.html_url : repo.repo} target="_blank" rel="noopener noreferrer" className="block h-full border-2 border-line bg-panel p-4 transition-colors hover:border-cyan">
+              <span className="break-all font-mono text-sm text-cyan">{repo.name}</span>
+              <span className="mt-2 block text-sm text-muted">{"description" in repo ? (repo.description || "No description published.") : repo.status}</span>
+              {"language" in repo && <span className="mt-3 block text-xs text-muted">{repo.language || "Language not specified"} · {repo.stargazers_count} stars</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {state === "live" && (
+        <div className="mt-8 border-t-2 border-line pt-6">
+          <h3 className="font-display text-xl font-black uppercase">Recent public pushes</h3>
+          {events && events.length > 0 ? <ul className="mt-4 space-y-3">
+            {events.map((event) => <li key={event.id} className="border-l-2 border-cyan pl-4 text-sm">
+              <a className="text-cyan underline underline-offset-4" href={`https://github.com/${event.repo.name}`} target="_blank" rel="noreferrer">{event.repo.name}</a>
+              <p className="mt-1 text-muted">{event.payload?.commits?.[0]?.message || "Pushed commits"} · {new Date(event.created_at).toLocaleDateString()}</p>
+            </li>)}
+          </ul> : <p className="mt-3 text-sm text-muted">No recent public push events were returned by GitHub.</p>}
+        </div>
       )}
-      {state === "live" && !repos?.length && <p className="mt-5 border border-line p-4 text-sm text-muted">No curated repositories with published descriptions were returned. The full repository list remains available on GitHub.</p>}
-      <a href={profile.github} target="_blank" rel="noopener noreferrer" className="brut-btn mt-8">Full GitHub profile ↗<span className="sr-only"> (opens in new tab)</span></a>
+      {building.length > 0 && <div className="mt-10 border-t-2 border-line pt-8">
+        <p className="hud-label">Now building</p><h3 className="mt-2 text-2xl font-black uppercase">In development</h3>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2">{building.map((project) => <li key={project.slug} className="border-2 border-line bg-panel p-4">
+          <h4 className="font-bold">{project.name}</h4><p className="mt-2 text-sm text-muted">{project.tagline}</p><p className="mt-3 text-xs text-muted">{project.tags.join(" · ")}</p>
+          <a className="mt-3 inline-block text-sm text-cyan underline underline-offset-4" href={project.repo} target="_blank" rel="noreferrer">View repository</a>
+        </li>)}</ul>
+      </div>}
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" className="brut-btn mt-10">Full GitHub profile ↗<span className="sr-only"> (opens in new tab)</span></a>
     </section>
   );
 }

@@ -196,21 +196,12 @@ export default function Arcade() {
     };
 
     let raf = 0;
-    let visible = false;
-    let disposed = false;
     const frame = () => {
-      raf = 0;
-      if (!visible || disposed) return;
       update();
       draw();
       raf = requestAnimationFrame(frame);
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(frame);
-      if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
-    }, { threshold: 0.05 });
-    observer.observe(canvas);
+    raf = requestAnimationFrame(frame);
 
     const toCanvasX = (clientX: number) => {
       const rect = canvas.getBoundingClientRect();
@@ -238,9 +229,7 @@ export default function Arcade() {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      disposed = true;
-      observer.disconnect();
-      if (raf) cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("keydown", onKeyDown);
@@ -266,35 +255,33 @@ export default function Arcade() {
         Break the sector, bricks first. Move with the mouse, touch, or the arrow keys once the game has focus. Space launches and pauses.
       </p>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,.7fr)] lg:items-start">
-        <div className="brut-card w-full min-w-0 p-3">
+      <div className="mt-10 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
+        <div className="brut-card w-full max-w-[480px] p-3">
           <canvas
             ref={canvasRef}
             width={W}
             height={H}
             tabIndex={0}
-            role="application"
-            aria-describedby="arcade-help arcade-status"
-            aria-label={`Breakout game. Status: ${label[status]}. Score ${score}. Lives ${lives}.`}
-            className="block aspect-[3/2] h-auto w-full touch-none border-2 border-line outline-none focus-visible:border-cyan"
+            role="img"
+            aria-label={`Breakout arcade game. Status: ${label[status]}. Score ${score}. Lives ${lives}.`}
+            className="block h-auto w-full touch-none border-2 border-line outline-none focus-visible:border-cyan"
           />
-          <p id="arcade-help" className="sr-only">Use the left and right arrow keys or move the pointer to control the paddle. Press Space to start or pause. The game can also be controlled with the buttons below.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => primaryRef.current()} className="brut-btn brut-btn-primary">
-              {status === "playing" ? "Pause game" : status === "paused" ? "Resume game" : status === "ready" ? "Start game" : "Play again"}
-            </button>
-            <button type="button" onClick={() => restartRef.current()} className="brut-btn">Restart game</button>
-          </div>
-          <p id="arcade-status" role="status" aria-live="polite" className="mt-3 font-mono text-sm text-muted">Game status: {label[status]}. Score: {score}. Lives remaining: {lives}.</p>
         </div>
 
         <div className="brut-card space-y-5 p-6">
-          <dl className="grid grid-cols-3 gap-4 font-mono lg:grid-cols-1">
+          <dl className="grid grid-cols-3 gap-4 font-mono">
             <div><dt className="hud-label">Score</dt><dd className="mt-1 text-2xl text-lime">{score}</dd></div>
             <div><dt className="hud-label">Lives</dt><dd className="mt-1 text-2xl text-text">{lives}</dd></div>
             <div><dt className="hud-label">High</dt><dd className="mt-1 text-2xl text-cyan">{high}</dd></div>
           </dl>
-          <p className="font-mono text-xs text-muted">The game pauses automatically when you leave the tab or the canvas loses focus. Its animation loop sleeps while the game is off-screen.</p>
+          <p aria-live="polite" className="font-mono text-sm text-muted">Status: {label[status]}</p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={() => primaryRef.current()} className="brut-btn brut-btn-primary">
+              {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "ready" ? "Start" : "Play again"}
+            </button>
+            <button type="button" onClick={() => restartRef.current()} className="brut-btn">Restart</button>
+          </div>
+          <p className="font-mono text-xs text-muted">The game pauses automatically when you leave the tab or the canvas loses focus.</p>
         </div>
       </div>
     </section>

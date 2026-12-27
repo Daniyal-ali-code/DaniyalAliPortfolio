@@ -12,6 +12,7 @@ import GitHub from "./GitHub";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import Arcade from "./Arcade";
+import DemoGallery from "./DemoGallery";
 
 export default function PortfolioContent() {
   const { settings } = useSettings();
@@ -22,6 +23,7 @@ export default function PortfolioContent() {
       <About />
       <Skills />
       <Projects />
+      <DemoGallery />
       <Experience />
       <Achievements />
       <GitHub />
