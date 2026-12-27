@@ -46,7 +46,7 @@ public/
 
 ## Content and media integrity
 
-- Resume download is intentionally not enabled until a current, verified PDF is supplied.
+- The recruiter-facing resume download is served from `/resume.pdf`; update the embedded PDF in `src/app/resume.pdf/route.ts` whenever the approved general CV changes.
 - Only the FixMyArea screenshot is currently available in the repository. Other project screenshots, demo videos and before/after captures are not fabricated; add verified assets under `public/projects/` when available.
 - The architecture summaries are conceptual descriptions based on the project dossiers, not generated screenshots or live telemetry.
 - GitHub activity is fetched from the public API. Rate limits or network failures fall back to the locally maintained project list.
@@ -58,4 +58,4 @@ Edit the source-of-truth files in `src/data/`. Keep project status, roles, techn
 
 ## Deploy
 
-Import this repository into Vercel. The framework preset is Next.js; no environment variables are required. The service worker is registered only in browsers that support it.
+The project is configured for Vercel with the Next.js framework. No environment variables are required. The service worker is registered only in browsers that support it.
