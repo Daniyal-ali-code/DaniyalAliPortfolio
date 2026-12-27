@@ -42,18 +42,26 @@ export default function Skills() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Skill nodes">
           {visible.map((s) => (
             <li key={s.id}>
-              <Tilt max={6}><button
-                type="button"
-                onClick={() => setSelected(s)}
-                aria-pressed={selected?.id === s.id}
-                className={`flex h-32 w-full flex-col justify-between border-2 bg-panel p-4 text-left transition-all hover:-translate-y-0.5 hover:border-lime ${selected?.id === s.id ? "border-lime shadow-[5px_5px_0_0_var(--color-lime)]" : "border-line"}`}
-              >
-                <span className="flex h-14 items-center font-display text-lg font-black uppercase leading-7">{s.name}</span>
-                <span className="flex items-center justify-between gap-2">
-                  <span className="tag inline-flex h-7 w-28 shrink-0 items-center justify-center whitespace-nowrap text-center">{s.category}</span>
-                  <span className={`inline-flex h-7 w-28 shrink-0 items-center justify-center whitespace-nowrap border-2 px-1.5 text-center font-mono text-[0.62rem] uppercase ${levelStyle[s.level]}`}>{s.level}</span>
-                </span>
-              </button></Tilt>
+              <Tilt max={6}>
+                <button
+                  type="button"
+                  onClick={() => setSelected(s)}
+                  aria-pressed={selected?.id === s.id}
+                  style={{ height: "128px" }}
+                  className={`flex w-full flex-col justify-between border-2 bg-panel p-4 text-left transition-all hover:-translate-y-0.5 hover:border-lime ${selected?.id === s.id ? "border-lime shadow-[5px_5px_0_0_var(--color-lime)]" : "border-line"}`}
+                >
+                  <span
+                    style={{ height: "56px" }}
+                    className="flex w-full shrink-0 items-center font-display text-lg font-black uppercase leading-7"
+                  >
+                    {s.name}
+                  </span>
+                  <span className="flex w-full items-center gap-2">
+                    <span className="tag inline-flex h-7 min-w-0 flex-1 items-center justify-center whitespace-nowrap text-center">{s.category}</span>
+                    <span className={`inline-flex h-7 min-w-0 flex-1 items-center justify-center whitespace-nowrap border-2 px-1 text-center font-mono text-[0.62rem] uppercase ${levelStyle[s.level]}`}>{s.level}</span>
+                  </span>
+                </button>
+              </Tilt>
             </li>
           ))}
         </ul>
