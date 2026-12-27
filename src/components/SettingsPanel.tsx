@@ -23,13 +23,15 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint?: stri
 }
 
 function Slider({ label, value, disabled, onChange }: { label: string; value: number; disabled?: boolean; onChange: (v: number) => void }) {
+  const inputId = `setting-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <div className="border-b-2 border-line py-4">
-      <label className="flex items-center justify-between font-bold">
+      <label htmlFor={inputId} className="flex items-center justify-between font-bold">
         <span className={disabled ? "text-muted" : ""}>{label}</span>
         <span className="font-mono text-sm text-cyan">{Math.round(value * 100)}%</span>
       </label>
       <input
+        id={inputId}
         type="range"
         min={0}
         max={100}
