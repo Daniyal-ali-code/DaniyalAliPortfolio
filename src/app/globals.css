@@ -148,3 +148,22 @@ html[data-view="recruiter"] .brut-btn { box-shadow: none; }
 .avatar-stage { position: relative; }
 .avatar-stage::after { content: ""; display: block; width: 70%; height: 1px; margin: .35rem auto 0; background: linear-gradient(90deg, transparent, var(--color-lime), transparent); opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .avatar-idle, .avatar-wave { animation: none !important; } }
+
+/* Pixelated arcade wipe for theme changes, anchored to the theme control. */
+::view-transition-group(root) { animation-duration: 650ms; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  animation: theme-pixel-reveal 650ms steps(12, end) both;
+}
+@keyframes theme-pixel-reveal {
+  from { clip-path: circle(0 at var(--theme-origin-x, 50%) var(--theme-origin-y, 3rem)); }
+  to { clip-path: circle(150vmax at var(--theme-origin-x, 50%) var(--theme-origin-y, 3rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+html[data-motion="reduce"]::view-transition-group(root),
+html[data-motion="reduce"]::view-transition-old(root),
+html[data-motion="reduce"]::view-transition-new(root) { animation: none !important; }
