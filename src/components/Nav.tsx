@@ -41,7 +41,23 @@ export default function Nav({ base = "" }: Props) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const toggleTheme = () => update({ theme: settings.theme === "dark" ? "light" : "dark" });
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const nextTheme = settings.theme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const rect = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--theme-origin-x", `${rect.left + rect.width / 2}px`);
+    root.style.setProperty("--theme-origin-y", `${rect.top + rect.height / 2}px`);
+
+    const startViewTransition = (document as Document & {
+      startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+    }).startViewTransition;
+
+    if (settings.motion !== "reduce" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && startViewTransition) {
+      startViewTransition(() => update({ theme: nextTheme }));
+    } else {
+      update({ theme: nextTheme });
+    }
+  };
   const toggleView = () => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" });
 
   return (
