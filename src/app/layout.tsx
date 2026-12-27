@@ -3,7 +3,7 @@ import "./globals.css";
 import { profile } from "@/data/profile";
 import { SettingsProvider } from "@/lib/settings";
 
-const siteUrl = "https://daniyal-ali.vercel.app";
+const siteUrl = "https://daniyal-ali-portfolio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
