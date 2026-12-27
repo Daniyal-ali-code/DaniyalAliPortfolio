@@ -44,7 +44,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="reveal flex flex-col items-end gap-5 lg:pt-8" style={{ animationDelay: "150ms" }}>
-        <div className="lg:absolute lg:right-4 lg:top-[66px]">
+        <div className="lg:absolute lg:right-4 lg:top-[20px]">
           <ResumeDownload />
         </div>
         <div aria-hidden="true" className="hidden h-[43px] lg:block" />
