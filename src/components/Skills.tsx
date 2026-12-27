@@ -50,8 +50,8 @@ export default function Skills() {
               >
                 <span className="block font-display text-lg font-black uppercase">{s.name}</span>
                 <span className="mt-2 flex items-center justify-between gap-2">
-                  <span className="tag">{s.category}</span>
-                  <span className={`border-2 px-1.5 py-0.5 font-mono text-[0.65rem] uppercase ${levelStyle[s.level]}`}>{s.level}</span>
+                  <span className="tag inline-flex h-7 w-28 shrink-0 items-center justify-center whitespace-nowrap text-center">{s.category}</span>
+                  <span className={`inline-flex h-7 w-28 shrink-0 items-center justify-center whitespace-nowrap border-2 px-1.5 text-center font-mono text-[0.62rem] uppercase ${levelStyle[s.level]}`}>{s.level}</span>
                 </span>
               </button></Tilt>
             </li>
