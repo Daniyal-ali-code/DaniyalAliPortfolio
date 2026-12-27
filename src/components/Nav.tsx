@@ -42,6 +42,7 @@ export default function Nav({ base = "" }: Props) {
   }, [open]);
 
   const toggleTheme = () => update({ theme: settings.theme === "dark" ? "light" : "dark" });
+  const toggleView = () => update({ viewMode: settings.viewMode === "visual" ? "recruiter" : "visual" });
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur">
@@ -66,6 +67,14 @@ export default function Nav({ base = "" }: Props) {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleView}
+            aria-pressed={settings.viewMode === "recruiter"}
+            className="hidden rounded-full px-2 py-2 text-xs font-medium text-muted transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime sm:inline-flex"
+          >
+            {settings.viewMode === "recruiter" ? "Visual" : "Recruiter"}
+          </button>
           <button
             type="button"
             onClick={toggleTheme}
@@ -105,6 +114,11 @@ export default function Nav({ base = "" }: Props) {
               </li>
             ))}
           </ul>
+          <div className="border-t border-line px-4 py-3 sm:hidden">
+            <button type="button" onClick={toggleView} aria-pressed={settings.viewMode === "recruiter"} className="text-sm font-medium text-muted hover:text-lime">
+              Switch to {settings.viewMode === "visual" ? "recruiter" : "visual"} view
+            </button>
+          </div>
         </div>
       )}
     </header>
