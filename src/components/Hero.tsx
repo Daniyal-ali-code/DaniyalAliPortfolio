@@ -24,7 +24,7 @@ export default function Hero() {
   }, [reduced]);
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
+    <section id="home" aria-labelledby="hero-title" className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
       <div className="reveal">
         <p className="hud-label mb-5">{profile.location} · {profile.university}</p>
         <h1 id="hero-title" className="section-title text-[clamp(2.6rem,8vw,6rem)]">
@@ -44,9 +44,10 @@ export default function Hero() {
         </div>
       </div>
       <div className="reveal flex flex-col items-end gap-5 lg:pt-8" style={{ animationDelay: "150ms" }}>
-        <div className="lg:-translate-y-[3.25rem]">
+        <div className="lg:absolute lg:right-4 lg:top-[66px]">
           <ResumeDownload />
         </div>
+        <div aria-hidden="true" className="hidden h-[43px] lg:block" />
         <Terminal />
       </div>
     </section>
