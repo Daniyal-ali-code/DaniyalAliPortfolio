@@ -13,7 +13,7 @@ export default function RecruiterView() {
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Software Developer · Portfolio</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">{profile.name}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{profile.intro}</p>
-        <p className="mt-3 text-sm text-muted">{profile.location} · {profile.university} · {profile.degree}</p>
+        <p className="mt-3 text-sm text-muted">{profile.location} · {profile.university} · {profile.degree} · CGPA {profile.cgpa}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
           <ResumeDownload />
           <a className="recruiter-link" href={`mailto:${profile.email}`}>{profile.email}</a>
