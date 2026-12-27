@@ -9,14 +9,14 @@ export default function About() {
             I study <span className="text-text">Computer Science at Salim Habib University</span>, where I have been on the Dean&apos;s Honour Roll for three consecutive semesters.
           </p>
           <p className="mt-4">
-            My interest is in software engineering. I learn by building: full-stack web applications, a C++ operating-systems simulator, and a computer-vision desktop app.
+            My interest is in software engineering. I learn by building: full-stack web applications, a C++ operating-systems simulator, and a Python gesture-recognition desktop application.
           </p>
         </div>
         <ul className="space-y-4">
           {[
             "Full-stack applications with Next.js, React, Express and databases",
             "Systems software in C++ and Qt, with OS scheduling concepts",
-            "Practical AI and computer-vision experiments in Python",
+            "Applied AI project work in Python",
             "Learning by shipping real projects, with source code on GitHub",
           ].map((t) => (
             <li key={t} className="flex gap-3 border-l-4 border-cyan bg-panel px-4 py-3 text-text">
