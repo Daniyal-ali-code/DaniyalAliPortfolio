@@ -44,7 +44,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="reveal flex flex-col items-end gap-5 lg:pt-8" style={{ animationDelay: "150ms" }}>
-        <div className="lg:-translate-y-12">
+        <div className="lg:-translate-y-[4.5rem]">
           <ResumeDownload />
         </div>
         <Terminal />
