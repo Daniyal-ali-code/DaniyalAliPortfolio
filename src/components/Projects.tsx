@@ -93,7 +93,7 @@ export default function Projects() {
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-xs text-muted" aria-live="polite">Showing {list.length} of {projects.length} projects</p>
-        <p className="font-mono text-[0.65rem] text-muted">Status: <span className="text-lime">Live</span> · <span className="text-cyan">Course project</span> · <span className="text-magenta">Team project</span> · In Development</p>
+        <p className="flex flex-wrap items-center gap-2 font-mono text-[0.65rem] text-muted">Status: {Array.from(new Set(projects.map((project) => project.status))).map((status) => <span key={status} className={`border px-1.5 py-0.5 ${statusStyle[status]}`}>{status}</span>)}</p>
       </div>
       {list.length > 0 ? (
         <ul className="mt-7 grid auto-rows-fr gap-6 md:grid-cols-2">
