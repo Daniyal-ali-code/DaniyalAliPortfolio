@@ -16,6 +16,7 @@ const fresh = () => ({
   score: 0,
   alive: true,
   started: false,
+  paused: false,
 });
 function foodFor(snake) {
   let point;
@@ -66,11 +67,11 @@ export default function SnakeGame() {
         context.fillStyle = index === 0 ? "#37e6f5" : "#c6ff3d";
         context.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2);
       });
-      if (!current.started || !current.alive || status === "paused") {
+      if (!current.started || !current.alive || current.paused) {
         context.fillStyle = "#f3f1ea";
         context.font = "bold 14px ui-monospace,monospace";
         context.textAlign = "center";
-        const message = !current.alive ? "GAME OVER - PLAY AGAIN" : status === "paused" ? "PAUSED" : "PRESS START TO PLAY";
+        const message = !current.alive ? "GAME OVER - PLAY AGAIN" : current.paused ? "PAUSED" : "PRESS START TO PLAY";
         context.fillText(message, W / 2, H / 2 + 5);
       }
       raf = requestAnimationFrame(draw);
@@ -136,12 +137,16 @@ export default function SnakeGame() {
       setScore(0);
     }
     game.current.started = true;
+    game.current.paused = false;
     setStatus("playing");
     canvas.current?.focus();
   };
   const pause = () => {
-    if (status === "playing") setStatus("paused");
-    else if (status === "paused") {
+    if (status === "playing") {
+      game.current.paused = true;
+      setStatus("paused");
+    } else if (status === "paused") {
+      game.current.paused = false;
       setStatus("playing");
       canvas.current?.focus();
     }
