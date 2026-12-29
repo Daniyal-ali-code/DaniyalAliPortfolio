@@ -309,13 +309,19 @@ export default function Arcade() {
       <p className="hud-label">08 / Arcade</p>
       <h2 id="arcade-title" className="section-title mt-3">Side quests</h2>
       <p className="mt-4 max-w-2xl text-muted">Three classic arcade games. Switch games at any time; each runs independently.</p>
-      <div className="mt-8 grid gap-3 sm:grid-cols-3" role="group" aria-label="Choose an arcade game">
+      <div className="arcade-game-selector mt-8" aria-label="Arcade game selection">
+        <div className="arcade-game-selector__heading">
+          <span className="hud-label">Choose your game</span>
+          <span className="arcade-game-selector__count">03 AVAILABLE</span>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3" role="group" aria-label="Choose an arcade game">
         {options.map((option) => (
           <button key={option.id} type="button" aria-pressed={game === option.id} onClick={() => setGame(option.id)} className={`arcade-game-choice text-left ${game === option.id ? "arcade-game-choice--active" : ""}`}>
             <span className="block font-mono text-xs uppercase">{option.label}</span>
             <span className="mt-1 block text-xs text-muted">{option.detail}</span>
           </button>
         ))}
+        </div>
       </div>
       <div className="mt-6">
         {game === "breakout" && <BreakoutGame />}
