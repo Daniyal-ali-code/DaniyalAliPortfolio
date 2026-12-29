@@ -137,6 +137,23 @@ export default function SettingsPanel() {
         </p>
       </div>
 
+      <div className="brut-card mt-8 px-6">
+        <h2 className="hud-label pt-6">Game / Arcade</h2>
+        <p className="py-4 text-sm text-muted">Manage the local Breakout arcade record. This only clears the high score stored in this browser.</p>
+        <div className="flex flex-wrap gap-3 border-t-2 border-line py-4">
+          <button
+            type="button"
+            onClick={() => {
+              try { localStorage.removeItem("daniyal-arcade-high"); } catch { /* ignore */ }
+              setNote("Arcade high score cleared. Reload the home page to see it.");
+            }}
+            className="brut-btn"
+          >
+            Reset arcade high score
+          </button>
+        </div>
+      </div>
+
       <div className="mt-8 flex flex-wrap gap-3">
         <button
           type="button"
@@ -144,16 +161,6 @@ export default function SettingsPanel() {
           className="brut-btn"
         >
           Restore defaults
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            try { localStorage.removeItem("daniyal-arcade-high"); } catch { /* ignore */ }
-            setNote("Arcade high score cleared. Reload the home page to see it.");
-          }}
-          className="brut-btn"
-        >
-          Reset arcade high score
         </button>
         <a href="/" className="brut-btn brut-btn-primary">Back to portfolio</a>
       </div>
