@@ -4,6 +4,7 @@ import Boot from "./Boot";
 import Nav from "./Nav";
 import CommandPalette from "./CommandPalette";
 import AudioBridge from "./AudioBridge";
+import MusicDock from "./MusicDock";
 import PWARegistration from "./PWARegistration";
 export default function Shell({ children, skipBoot = false, base = "" }) {
     const [booted, setBooted] = useState(skipBoot);
@@ -36,5 +37,6 @@ export default function Shell({ children, skipBoot = false, base = "" }) {
       <Nav base={base}/>
       <main id="main">{children}</main>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)}/>
+      <MusicDock />
     </>);
 }
