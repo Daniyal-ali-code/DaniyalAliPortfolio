@@ -387,3 +387,21 @@ html[data-view="recruiter"] .arcade-atmosphere { display: none; }
   }
 }
 html[data-view="recruiter"] .music-dock { box-shadow: none; border-width: 1px; }
+
+
+.arcade-game-choice {
+  min-height: 4.5rem;
+  border: 2px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-text);
+  padding: .85rem 1rem;
+  font-weight: 700;
+  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+.arcade-game-choice:hover { border-color: var(--color-cyan); transform: translateY(-2px); }
+.arcade-game-choice--active {
+  border-color: var(--color-lime);
+  background: color-mix(in srgb, var(--color-lime) 9%, var(--color-panel));
+  box-shadow: 4px 4px 0 var(--color-lime);
+}
+@media (prefers-reduced-motion: reduce) { .arcade-game-choice { transition: none; } }
