@@ -7,6 +7,7 @@ const { execFileSync } = require("node:child_process");
 
 const root = process.cwd();
 const sourceRoot = path.join(root, "src");
+const nextEnvPath = path.join(root, "next-env.d.ts");
 const packagePath = path.join(root, "package.json");
 const tsconfigPath = path.join(root, "tsconfig.json");
 const jsconfigPath = path.join(root, "jsconfig.json");
@@ -93,6 +94,7 @@ for (const plan of plans) {
 }
 
 if (fs.existsSync(tsconfigPath)) fs.rmSync(tsconfigPath);
+if (fs.existsSync(nextEnvPath)) fs.rmSync(nextEnvPath);
 fs.writeFileSync(jsconfigPath, JSON.stringify({
   compilerOptions: {
     baseUrl: ".",
