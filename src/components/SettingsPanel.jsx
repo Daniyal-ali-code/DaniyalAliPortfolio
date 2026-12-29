@@ -1,6 +1,6 @@
 "use client";
 import { useSettings } from "@/lib/settings";
-import { playSfx } from "@/lib/audio";
+import { playSfx, MUSIC_TRACKS } from "@/lib/audio";
 import { useState } from "react";
 function Toggle({ label, hint, checked, onChange }) {
     return (<label className="flex cursor-pointer items-center justify-between gap-4 border-b-2 border-line py-4">
@@ -57,7 +57,12 @@ export default function SettingsPanel() {
         <Toggle label="Sound effects" hint="Clicks, hover ticks and game sounds, all generated in the browser" checked={settings.sfx} onChange={(v) => { update({ sfx: v }); if (v)
         setTimeout(() => playSfx("toggle"), 30); }}/>
         <Slider label="Sound effects volume" value={settings.sfxVolume} disabled={!settings.sfx} onChange={(v) => update({ sfxVolume: v })}/>
-        <Toggle label="Background music" hint="A short looping synth track, kept quiet" checked={settings.music} onChange={(v) => update({ music: v })}/>
+        <Toggle label="Background music" hint="Original browser-generated arcade music. Playback starts only when enabled." checked={settings.music} onChange={(v) => update({ music: v })}/>
+        <label className="block border-b-2 border-line py-4 font-bold" htmlFor="settings-music-track">Soundtrack
+          <select id="settings-music-track" value={settings.musicTrack} onChange={(e) => update({ musicTrack: e.target.value })} className="mt-2 block w-full border-2 border-line bg-panel-2 p-3 font-mono text-sm text-text">
+            {MUSIC_TRACKS.map((track) => <option key={track.id} value={track.id}>{track.name}</option>)}
+          </select>
+        </label>
         <Slider label="Music volume" value={settings.musicVolume} disabled={!settings.music} onChange={(v) => update({ musicVolume: v })}/>
         <div className="py-4">
           <button type="button" disabled={!settings.sfx} onClick={() => { playSfx("success"); setNote("Test sound played."); }} className="brut-btn disabled:cursor-not-allowed disabled:opacity-40">
@@ -77,14 +82,16 @@ export default function SettingsPanel() {
 
       <div className="brut-card mt-8 px-6">
         <h2 className="hud-label pt-6">Game / Arcade</h2>
-        <p className="py-4 text-sm text-muted">Manage the local Breakout arcade record. This only clears the high score stored in this browser.</p>
+        <p className="py-4 text-sm text-muted">Manage arcade records stored locally in this browser.</p>
         <div className="flex flex-wrap gap-3 border-t-2 border-line py-4">
           <button type="button" onClick={() => {
             try {
                 localStorage.removeItem("daniyal-arcade-high");
+                localStorage.removeItem("daniyal-snake-high");
+                localStorage.removeItem("daniyal-pong-high");
             }
             catch { /* ignore */ }
-            setNote("Arcade high score cleared. Reload the home page to see it.");
+            setNote("Arcade records cleared from this browser.");
         }} className="brut-btn">
             Reset arcade high score
           </button>
