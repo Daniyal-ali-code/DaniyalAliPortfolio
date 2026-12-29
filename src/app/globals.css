@@ -271,7 +271,11 @@ html[data-motion="reduce"]::view-transition-new(root) { animation: none !importa
 
 /* The hero ticker behaves like an arcade status strip, not a glowing marquee. */
 .arcade-ticker {
-  width: min(100%, 34rem);
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  padding-inline: 1rem;
+  box-sizing: border-box;
   overflow: hidden;
   border-block: 1px solid var(--color-line);
   background: color-mix(in srgb, var(--color-panel) 82%, transparent);
@@ -320,7 +324,7 @@ html[data-motion="reduce"]::view-transition-new(root) { animation: none !importa
   .arcade-atmosphere__grid { opacity: .14; }
   .arcade-atmosphere__pixels { opacity: .18; }
   .arcade-atmosphere__scan { opacity: .24; }
-  .arcade-ticker { width: 100%; }
+  .arcade-ticker { padding-inline: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .arcade-atmosphere__grid,
