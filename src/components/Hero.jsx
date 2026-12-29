@@ -52,7 +52,6 @@ export default function Hero() {
         <p className="mt-3 font-mono text-sm text-cyan" aria-live="off">
           {typed}<span className="cursor-blink">_</span>
         </p>
-        <p className="hud-label mt-6 text-muted">{profile.positioning}</p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Magnetic><a href="#contact" className="brut-btn brut-btn-primary">Contact me</a></Magnetic>
           <Magnetic><a href="#projects" className="brut-btn">View projects</a></Magnetic>
