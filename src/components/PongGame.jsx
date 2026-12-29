@@ -10,7 +10,7 @@ const HIGH_KEY = "daniyal-pong-high";
 const fresh = () => ({
   x: W / 2, y: H / 2, vx: 3.2, vy: 2.8,
   paddle: W / 2, cpu: W / 2, player: 0, opponent: 0,
-  running: false, last: 0,
+  running: false, paused: false, last: 0,
 });
 
 export default function PongGame() {
@@ -91,7 +91,7 @@ export default function PongGame() {
         context.fillStyle = "#f3f1ea";
         context.font = "bold 14px ui-monospace,monospace";
         context.textAlign = "center";
-        context.fillText(status === "paused" ? "PAUSED" : "PRESS START TO PLAY", W / 2, H / 2 + 45);
+        context.fillText(current.paused ? "PAUSED" : "PRESS START TO PLAY", W / 2, H / 2 + 45);
       }
       raf = requestAnimationFrame(loop);
     };
@@ -126,6 +126,7 @@ export default function PongGame() {
 
   const start = () => {
     game.current.running = true;
+    game.current.paused = false;
     setStatus("playing");
     canvas.current?.focus();
   };
@@ -133,9 +134,11 @@ export default function PongGame() {
   const pause = () => {
     if (status === "playing") {
       game.current.running = false;
+      game.current.paused = true;
       setStatus("paused");
     } else if (status === "paused") {
       game.current.running = true;
+      game.current.paused = false;
       setStatus("playing");
       canvas.current?.focus();
     }
