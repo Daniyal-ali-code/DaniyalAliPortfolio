@@ -348,46 +348,6 @@ html[data-motion="reduce"] .arcade-ticker__track {
 html[data-view="recruiter"] .arcade-atmosphere { display: none; }
 
 
-/* Persistent global soundtrack controller. Compact and non-intrusive by design. */
-.music-dock {
-  position: fixed;
-  z-index: 60;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  width: min(19rem, calc(100vw - 2rem));
-  padding: .85rem;
-  border: 2px solid var(--color-text);
-  background: var(--color-panel);
-  color: var(--color-text);
-  box-shadow: 5px 5px 0 var(--color-lime);
-}
-.music-dock__play {
-  flex: 0 0 auto;
-  border: 2px solid var(--color-lime);
-  background: var(--color-lime);
-  color: var(--color-ink);
-  padding: .42rem .8rem;
-  font: 800 .68rem var(--font-mono);
-  text-transform: uppercase;
-}
-.music-dock__select {
-  min-width: 0;
-  border: 1px solid var(--color-line);
-  background: var(--color-panel-2);
-  color: var(--color-text);
-  padding: .45rem .5rem;
-  font: .7rem var(--font-mono);
-}
-@media (max-width: 640px) {
-  .music-dock {
-    right: max(.75rem, env(safe-area-inset-right));
-    bottom: max(.75rem, env(safe-area-inset-bottom));
-    width: min(17rem, calc(100vw - 1.5rem));
-    padding: .7rem;
-  }
-}
-html[data-view="recruiter"] .music-dock { box-shadow: none; border-width: 1px; }
-
 
 .arcade-game-choice {
   min-height: 4.5rem;
