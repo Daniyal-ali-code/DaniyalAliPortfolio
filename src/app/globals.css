@@ -365,3 +365,17 @@ html[data-view="recruiter"] .arcade-atmosphere { display: none; }
   box-shadow: 4px 4px 0 var(--color-lime);
 }
 @media (prefers-reduced-motion: reduce) { .arcade-game-choice { transition: none; } }
+
+
+/* Shared dimensions and two-column layout for every arcade game. */
+.arcade-game-board {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+}
+.arcade-game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
