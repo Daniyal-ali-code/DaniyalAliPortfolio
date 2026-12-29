@@ -5,7 +5,8 @@ const W=480,H=320,CELL=16,COLS=W/CELL,ROWS=H/CELL;
 const fresh=()=>({snake:[{x:8,y:10},{x:7,y:10},{x:6,y:10}],dir:{x:1,y:0},next:{x:1,y:0},food:{x:18,y:8},score:0,alive:true,started:false,last:0});
 function foodFor(snake){let p;do{p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}while(snake.some(v=>v.x===p.x&&v.y===p.y));return p;}
 export default function SnakeGame(){
- const canvas=useRef(null), game=useRef(fresh()), [score,setScore]=useState(0),[status,setStatus]=useState("ready"),[frame,setFrame]=useState(0);
+ const canvas=useRef(null), game=useRef(fresh()), [score,setScore]=useState(0),[high,setHigh]=useState(0),[status,setStatus]=useState("ready"),[frame,setFrame]=useState(0);
+ useEffect(()=>{try{setHigh(Number(localStorage.getItem("daniyal-snake-high"))||0)}catch{}},[]);
  const reset=()=>{game.current=fresh();setScore(0);setStatus("ready");setFrame(v=>v+1);};
  useEffect(()=>{
   const c=canvas.current,ctx=c?.getContext("2d");if(!c||!ctx)return;
@@ -33,14 +34,14 @@ export default function SnakeGame(){
    const body=eating?g.snake:g.snake.slice(0,-1);
    if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||body.some(p=>p.x===head.x&&p.y===head.y)){g.alive=false;setStatus("over");playSfx("gameover");return;}
    g.snake=[head,...g.snake.slice(0,eating?g.snake.length:g.snake.length-1)];
-   if(eating){g.score+=10;setScore(g.score);g.food=foodFor(g.snake);playSfx("coin");}
+   if(eating){g.score+=10;setScore(g.score);setHigh((prev)=>{const next=Math.max(prev,g.score);try{localStorage.setItem("daniyal-snake-high",String(next))}catch{}return next});g.food=foodFor(g.snake);playSfx("coin");}
   },125);
   return()=>clearInterval(timer);
  },[status]);
  const start=()=>{if(status==="over")reset();const g=game.current;g.started=true;setStatus("playing");};
  const steer=(x,y)=>{const g=game.current;if(x!==-g.dir.x||y!==-g.dir.y)g.next={x,y};};
  return <div className="brut-card space-y-4 p-4">
-  <div className="flex items-center justify-between"><p className="hud-label">Snake / Score {score}</p><span className="tag">{status.toUpperCase()}</span></div>
+  <div className="flex items-center justify-between"><p className="hud-label">Snake / Score {score} / Best {high}</p><span className="tag">{status.toUpperCase()}</span></div>
   <canvas ref={canvas} width={W} height={H} tabIndex={0} aria-label="Snake arcade game. Use arrow keys or WASD." className="block h-auto w-full touch-none border-2 border-line outline-none focus-visible:border-cyan"/>
   <div className="flex flex-wrap gap-3"><button className="brut-btn brut-btn-primary" onClick={start}>{status==="playing"?"Playing":status==="over"?"Play again":"Start game"}</button><button className="brut-btn" onClick={reset}>Reset</button></div>
   <div className="mx-auto grid w-36 grid-cols-3 gap-1 sm:hidden" aria-label="Touch controls">
