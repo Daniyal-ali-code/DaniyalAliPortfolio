@@ -1,61 +1,70 @@
-# Daniyal Ali — DANIYAL.EXE Portfolio
+# Daniyal Ali | DANIYAL.EXE Portfolio
 
-A responsive, installable portfolio built with Next.js App Router, React, TypeScript and Tailwind CSS 4. The original cyberpunk interface remains the default; visitors can switch to a simplified recruiter view and light theme.
+A responsive, installable software-engineering portfolio built with the Next.js App Router, React, JavaScript (JSX), and Tailwind CSS 4. The cyberpunk interface is the default, with a simplified recruiter view and a light theme available.
 
 ## Run locally
 
+Requirements: Node.js and npm.
+
 ```bash
+git clone https://github.com/Daniyal-ali-code/DaniyalAliPortfolio.git
+cd DaniyalAliPortfolio
 npm ci
-npm run dev          # http://localhost:3000
+npm run dev
 ```
 
-## Validate and build
+Open [http://localhost:3000](http://localhost:3000).
 
-GitHub Actions runs the TypeScript check and production build for pushes and pull requests targeting `main`.
+## Production build
 
 ```bash
-npm run lint         # TypeScript type check (tsc --noEmit)
-npm run build        # production build
-npm run start        # serve the production build
+npm run build
+npm run start
 ```
+
+The GitHub Actions workflow installs dependencies with `npm ci` and runs `npm run build` for pushes to its configured branches and pull requests targeting `main`. There is currently no lint or TypeScript-check script in `package.json`.
 
 ## Features
 
-- Cyberpunk visual mode and a clean recruiter-focused view.
+- Cyberpunk visual mode and a simplified recruiter-focused view.
 - Persistent light/dark theme preference and visual settings.
-- Responsive navigation, project cards, filters and case-study dossiers.
-- Project search by name, technology and description; category, status and type filters.
-- Public GitHub repository and recent push activity fetched from GitHub's unauthenticated API, with a static verified-project fallback.
-- A project media gallery with an authentic FixMyArea screenshot and concise architecture summaries.
-- Installable PWA manifest, custom SVG icon and offline fallback page.
-- Reduced-motion support, keyboard-accessible controls and no fake visitor counts or testimonials.
+- Responsive navigation, project cards, filters, and case-study details.
+- Project search by name, technology, and description, with category, status, and type filters.
+- Public GitHub repository and recent push activity fetched from GitHub's unauthenticated API, with a static project-list fallback.
+- Project screenshot galleries with images stored in the repository.
+- Installable PWA manifest, custom SVG icon, service worker, and offline fallback page.
+- Reduced-motion support and keyboard-accessible controls.
+- No fabricated visitor counts or testimonials.
 
 ## Project structure
 
-```
+```text
 src/
-├── app/             Next.js routes, metadata, manifest and offline page
-├── components/      Portfolio sections, recruiter view, gallery and PWA registration
-├── data/            Profile, skills, projects, experience and achievements
-└── lib/             Settings and shared utilities
+├── app/             Next.js routes, metadata, manifest, and offline page
+├── components/      Portfolio sections, recruiter view, galleries, and PWA registration
+├── data/            Profile, skills, projects, experience, and achievements
+└── lib/             Settings, audio, commands, and shared utilities
 public/
 ├── icon.svg         PWA icon
+├── resume.pdf       Downloadable resume
 ├── sw.js            Service worker
 └── projects/        Verified project screenshots
 ```
 
-## Content and media integrity
+Source files use JavaScript and JSX. Path aliases are configured in `jsconfig.json`.
 
-- The recruiter-facing resume download is served from `/resume.pdf`; update the embedded PDF in `src/app/resume.pdf/route.ts` whenever the approved general CV changes.
-- Only the FixMyArea screenshot is currently available in the repository. Other project screenshots, demo videos and before/after captures are not fabricated; add verified assets under `public/projects/` when available.
-- The architecture summaries are conceptual descriptions based on the project dossiers, not generated screenshots or live telemetry.
-- GitHub activity is fetched from the public API. Rate limits or network failures fall back to the locally maintained project list.
-- The "Now building" section is derived from projects marked `In Development` in `src/data/projects.ts`, so it does not invent progress updates.
+## Content and media
 
-## Update content
+- The resume download is served from `public/resume.pdf`. Replace this file when the approved CV is updated.
+- The `public/projects/` directory contains 28 screenshots covering FixMyArea, Gatekeeper, Gestify, and the OS Simulator.
+- Project descriptions and architecture summaries should remain grounded in the actual implementations. Add media only when it depicts the real project.
+- GitHub activity depends on the public API. Rate limits or network failures use the locally maintained project data as a fallback.
+- The “Now building” section is derived from project entries marked `In Development` in `src/data/projects.js`.
 
-Edit the source-of-truth files in `src/data/`. Keep project status, roles, technologies and achievements accurate. Add new media only after checking that it depicts the actual project.
+## Update portfolio content
+
+Edit the source-of-truth files in `src/data/`. Keep project status, roles, technologies, links, and achievements accurate. Store verified project screenshots in `public/projects/` and update the corresponding project data when adding them.
 
 ## Deploy
 
-The project is configured for Vercel with the Next.js framework. No environment variables are required. The service worker is registered only in browsers that support it.
+The project uses the Next.js framework and is configured for deployment on Vercel. No environment variables are required by the current application.
