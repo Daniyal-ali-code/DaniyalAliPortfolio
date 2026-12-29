@@ -22,7 +22,7 @@ export function SettingsProvider({ children }) {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw);
-                setSettings({ ...defaultSettings, ...parsed });
+                setSettings({ ...defaultSettings, ...parsed, music: false });
             }
         }
         catch {
