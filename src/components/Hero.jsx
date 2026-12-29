@@ -26,7 +26,6 @@ export default function Hero() {
     return (<section id="home" aria-labelledby="hero-title" className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
       <div className="reveal min-w-0">
         <p className="hud-label mb-5">{profile.location} · {profile.university}</p>
-        <p className="mb-3 font-mono text-xs font-bold tracking-[0.22em] text-cyan sm:text-sm">SOFTWARE DEVELOPER / COMPUTER SCIENCE</p>
         <h1 id="hero-title" className="font-display text-[clamp(3.7rem,11vw,8.5rem)] font-black uppercase leading-[0.78] tracking-[-0.075em]">
           <span className="block text-text">DANIYAL</span>
           <span className="mt-2 block text-lime">ALI<span className="text-cyan">.</span></span>
