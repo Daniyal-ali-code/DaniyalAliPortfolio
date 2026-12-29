@@ -379,3 +379,43 @@ html[data-view="recruiter"] .arcade-atmosphere { display: none; }
   height: auto;
   aspect-ratio: 3 / 2;
 }
+
+
+/* Arcade selector: prominent game tiles with clear active state. */
+.arcade-game-selector {
+  border: 3px solid var(--color-text);
+  background: var(--color-panel);
+  padding: 1rem;
+  box-shadow: 7px 7px 0 var(--color-cyan);
+}
+.arcade-game-selector__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 .1rem .75rem;
+  border-bottom: 2px solid var(--color-line);
+}
+.arcade-game-selector__count {
+  color: var(--color-muted);
+  font: 700 .68rem var(--font-mono);
+  letter-spacing: .12em;
+}
+.arcade-game-choice {
+  min-height: 5.25rem;
+  border-width: 3px;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  box-shadow: 3px 3px 0 var(--color-line);
+}
+.arcade-game-choice--active {
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+  color: var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-text);
+}
+.arcade-game-choice--active .text-muted { color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+@media (max-width: 640px) {
+  .arcade-game-selector { padding: .75rem; box-shadow: 4px 4px 0 var(--color-cyan); }
+  .arcade-game-choice { min-height: 4.5rem; }
+}
