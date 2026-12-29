@@ -203,10 +203,141 @@ html[data-motion="reduce"]::view-transition-new(root) { animation: none !importa
     box-shadow: 11px 11px 0 0 var(--color-lime);
     border-color: var(--color-cyan);
   }
-  .education-card:hover .education-result { text-shadow: 0 0 12px color-mix(in srgb, var(--color-lime) 65%, transparent); }
   .tag:hover { color: var(--color-text); border-color: var(--color-cyan); background: var(--color-panel-2); }
 }
 @media (prefers-reduced-motion: reduce) {
   .game-reveal { animation: none !important; }
   .brut-card, .tag, .education-card::after, .education-result { transition: none !important; }
 }
+
+
+/* Flat arcade atmosphere: motion and pixel geometry, without neon glow. */
+.arcade-world-content {
+  position: relative;
+  z-index: 1;
+}
+.arcade-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.arcade-atmosphere__grid {
+  position: absolute;
+  inset: -48px;
+  opacity: .24;
+  background-image:
+    linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, var(--color-cyan) 16%, transparent) 48px),
+    linear-gradient(transparent 0 47px, color-mix(in srgb, var(--color-lime) 14%, transparent) 48px);
+  background-size: 48px 48px;
+  animation: arcade-grid-drift 32s linear infinite;
+}
+.arcade-atmosphere__scan {
+  position: absolute;
+  top: 18%;
+  left: -35vw;
+  width: 30vw;
+  min-width: 180px;
+  height: 2px;
+  opacity: .42;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), var(--color-lime), transparent);
+  animation: arcade-scan-pass 18s linear infinite;
+}
+.arcade-atmosphere__pixels {
+  position: absolute;
+  inset: 0;
+  opacity: .32;
+  background-image:
+    radial-gradient(var(--color-lime) 1px, transparent 1.5px),
+    radial-gradient(var(--color-cyan) 1px, transparent 1.5px);
+  background-position: 0 0, 28px 42px;
+  background-size: 86px 86px, 112px 112px;
+  animation: arcade-pixel-drift 44s linear infinite;
+}
+@keyframes arcade-grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(48px, 48px, 0); }
+}
+@keyframes arcade-scan-pass {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(160vw); }
+}
+@keyframes arcade-pixel-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(28px, -42px, 0); }
+}
+
+/* The hero ticker behaves like an arcade status strip, not a glowing marquee. */
+.arcade-ticker {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  padding-inline: 1rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-panel) 82%, transparent);
+  color: var(--color-muted);
+  font: 700 .65rem/1.2 var(--font-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.arcade-ticker__track {
+  display: flex;
+  width: max-content;
+  padding-block: .55rem;
+  animation: arcade-ticker-scroll 34s linear infinite;
+}
+.arcade-ticker__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  white-space: nowrap;
+}
+.arcade-ticker__separator { color: var(--color-lime); }
+@keyframes arcade-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Mission-style section navigation uses the existing lime/cyan palette. */
+.nav-mission-link {
+  font-family: var(--font-mono);
+  font-size: .7rem !important;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.nav-mission-link[aria-current="location"]::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: .35rem;
+  color: var(--color-lime);
+}
+.nav-mission-link[aria-current="location"] {
+  color: var(--color-lime) !important;
+}
+@media (max-width: 640px) {
+  .arcade-atmosphere__grid { opacity: .14; }
+  .arcade-atmosphere__pixels { opacity: .18; }
+  .arcade-atmosphere__scan { opacity: .24; }
+  .arcade-ticker { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-atmosphere__grid,
+  .arcade-atmosphere__scan,
+  .arcade-atmosphere__pixels,
+  .arcade-ticker__track {
+    animation: none !important;
+  }
+}
+html[data-motion="reduce"] .arcade-atmosphere__grid,
+html[data-motion="reduce"] .arcade-atmosphere__scan,
+html[data-motion="reduce"] .arcade-atmosphere__pixels,
+html[data-motion="reduce"] .arcade-ticker__track {
+  animation: none !important;
+}
+html[data-view="recruiter"] .arcade-atmosphere { display: none; }

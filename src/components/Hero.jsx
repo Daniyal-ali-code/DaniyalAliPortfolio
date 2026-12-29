@@ -25,6 +25,24 @@ export default function Hero() {
     }, [reduced]);
     return (<section id="home" aria-labelledby="hero-title" className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
       <div className="reveal min-w-0">
+        <div className="arcade-ticker mb-6" aria-hidden="true">
+          <div className="arcade-ticker__track">
+            <div className="arcade-ticker__group">
+              <span>SYSTEM READY</span><span className="arcade-ticker__separator">◆</span>
+              <span>PLAYER PROFILE</span><span className="arcade-ticker__separator">◆</span>
+              <span>FULL-STACK DEVELOPMENT</span><span className="arcade-ticker__separator">◆</span>
+              <span>SYSTEMS SOFTWARE</span><span className="arcade-ticker__separator">◆</span>
+              <span>KARACHI, PK</span><span className="arcade-ticker__separator">◆</span>
+            </div>
+            <div className="arcade-ticker__group">
+              <span>SYSTEM READY</span><span className="arcade-ticker__separator">◆</span>
+              <span>PLAYER PROFILE</span><span className="arcade-ticker__separator">◆</span>
+              <span>FULL-STACK DEVELOPMENT</span><span className="arcade-ticker__separator">◆</span>
+              <span>SYSTEMS SOFTWARE</span><span className="arcade-ticker__separator">◆</span>
+              <span>KARACHI, PK</span><span className="arcade-ticker__separator">◆</span>
+            </div>
+          </div>
+        </div>
         <p className="hud-label mb-5">{profile.location} · {profile.university}</p>
         <h1 id="hero-title" className="font-display text-[clamp(3.7rem,11vw,8.5rem)] font-black uppercase leading-[0.78] tracking-[-0.075em]">
           <span className="block text-text">DANIYAL</span>

@@ -64,7 +64,7 @@ export default function Nav({ base = "" }) {
 
         <ul className="hidden items-center gap-5 md:flex">
           {sections.filter((section) => section.id !== "home").map((section) => (<li key={section.id}>
-              <a href={`${base}#${section.id}`} aria-current={active === section.id ? "location" : undefined} className={`relative py-2 text-sm font-medium transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${active === section.id ? "text-lime" : "text-muted"}`}>
+              <a href={`${base}#${section.id}`} aria-current={active === section.id ? "location" : undefined} className={`nav-mission-link relative py-2 text-sm font-medium transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${active === section.id ? "text-lime" : "text-muted"}`}>
                 {section.label}
                 {active === section.id && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-lime"/>}
               </a>
