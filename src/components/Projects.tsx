@@ -15,7 +15,7 @@ type Category = "All" | "Web" | "Desktop" | "AI & Computer Vision" | "Systems";
 type ProjectType = "All" | "Individual" | "Team" | "Coursework" | "In Development";
 
 function categoryOf(project: Project): Exclude<Category, "All"> {
-  if (project.tags.some((tag) => /C\\+\\+|Qt|CMake|GCC/i.test(tag))) return "Systems";
+  if (project.tags.some((tag) => /C\+\+|Qt|CMake|GCC/i.test(tag))) return "Systems";
   if (project.tags.some((tag) => /MediaPipe|TensorFlow|OpenCV|Whisper/i.test(tag))) return "AI & Computer Vision";
   if (project.tags.some((tag) => /CustomTkinter/i.test(tag))) return "Desktop";
   return "Web";
