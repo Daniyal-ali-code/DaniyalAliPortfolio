@@ -28,13 +28,8 @@ export default function Hero() {
                 </h1>
 
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                    I’m a Computer Science undergraduate at Salim Habib University
-                    focused on building useful, well-engineered software. My work
-                    spans full-stack web applications, AI-powered projects, and
-                    systems programming, with an emphasis on turning practical
-                    problems into reliable, usable solutions. I enjoy understanding
-                    how things work beneath the interface, learning new technologies,
-                    and improving my engineering skills through hands-on projects.
+                    Computer Science undergraduate building full-stack applications,
+                    systems software, and practical technology projects.
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-4">
