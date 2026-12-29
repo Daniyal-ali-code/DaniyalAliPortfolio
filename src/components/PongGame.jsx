@@ -91,7 +91,7 @@ export default function PongGame() {
         context.fillStyle = "#f3f1ea";
         context.font = "bold 14px ui-monospace,monospace";
         context.textAlign = "center";
-        context.fillText("PRESS START TO PLAY", W / 2, H / 2 + 45);
+        context.fillText(status === "paused" ? "PAUSED" : "PRESS START TO PLAY", W / 2, H / 2 + 45);
       }
       raf = requestAnimationFrame(loop);
     };
@@ -130,27 +130,39 @@ export default function PongGame() {
     canvas.current?.focus();
   };
 
+  const pause = () => {
+    if (status === "playing") {
+      game.current.running = false;
+      setStatus("paused");
+    } else if (status === "paused") {
+      game.current.running = true;
+      setStatus("playing");
+      canvas.current?.focus();
+    }
+  };
+
   return (
     <section aria-labelledby="pong-title" className="mx-auto max-w-6xl px-4 py-4">
       <p className="hud-label">Game 03 / Pong</p>
       <h2 id="pong-title" className="section-title mt-3">Pong</h2>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:items-start">
+      <p className="mt-4 max-w-2xl text-muted">Keep the ball in play and beat the CPU. Move your paddle with the mouse or arrow keys / A and D.</p>
+      <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:items-start">
         <div className="brut-card arcade-game-board p-3">
           <canvas ref={canvas} width={W} height={H} tabIndex={0} aria-label="Pong game. Focus the board and move your paddle with the mouse or arrow keys." className="arcade-game-canvas touch-none border-2 border-line outline-none focus-visible:border-cyan"/>
         </div>
         <aside className="brut-card space-y-5 p-6">
-          <p className="hud-label">Player vs CPU / {status === "playing" ? "Running" : "Ready"}</p>
+          <p className="hud-label">Player vs CPU / {status === "playing" ? "Running" : status === "paused" ? "Paused" : "Ready"}</p>
           <dl className="grid grid-cols-2 gap-4 font-mono sm:grid-cols-3">
             <div><dt className="hud-label">Match</dt><dd className="mt-1 text-2xl text-lime">{score}</dd></div>
             <div><dt className="hud-label">Best</dt><dd className="mt-1 text-2xl text-cyan">{high}</dd></div>
             <div className="col-span-2 sm:col-span-1"><dt className="hud-label">Opponent</dt><dd className="mt-1 text-2xl text-text">CPU</dd></div>
           </dl>
           <div className="flex flex-wrap gap-3">
-            <button type="button" className="brut-btn brut-btn-primary" onClick={start}>{status === "playing" ? "Playing" : "Start game"}</button>
-            <button type="button" className="brut-btn" onClick={reset}>Reset score</button>
+            <button type="button" className="brut-btn brut-btn-primary" onClick={start}>{status === "playing" ? "Playing" : status === "paused" ? "Resume" : "Start game"}</button>
+            <button type="button" className="brut-btn" onClick={pause} disabled={status !== "playing" && status !== "paused"}>{status === "paused" ? "Resume" : "Pause"}</button>
+            <button type="button" className="brut-btn" onClick={reset}>Restart</button>
           </div>
-          <p className="font-mono text-xs text-muted">Move the lower paddle with your mouse or focus the board and use arrow keys or A/D. The CPU controls the upper paddle.</p>
-        </aside>
+                  </aside>
       </div>
     </section>
   );
