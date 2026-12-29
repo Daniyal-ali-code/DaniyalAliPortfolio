@@ -10,7 +10,7 @@ export default function Hero() {
         <section
             id="home"
             aria-labelledby="hero-title"
-            className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-6 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12"
+            className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl content-center gap-10 px-4 py-10 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12"
         >
             <div className="reveal min-w-0">
                 <p className="mb-4 font-mono text-xs font-bold tracking-[0.22em] text-cyan sm:text-sm">
