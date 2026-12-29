@@ -27,19 +27,23 @@ function typeOf(project: Project): Exclude<ProjectType, "All"> {
   return "Individual";
 }
 
-function Dossier({ project, onClose }: { project: Project; onClose: () => void }) {
+function Dossier({ project, projectList, onClose, onProjectChange }: { project: Project; projectList: Project[]; onClose: () => void; onProjectChange: (project: Project) => void }) {
   const gallery = useMemo(() => project.gallery?.length
     ? project.gallery
     : project.image ? [{ src: project.image, alt: project.imageAlt ?? project.name, label: "Application overview" }] : [], [project]);
   const [activeImage, setActiveImage] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
   const current = gallery[activeImage];
+  const projectIndex = projectList.findIndex((item) => item.slug === project.slug);
+  const previousProject = projectList[(projectIndex - 1 + projectList.length) % projectList.length];
+  const nextProject = projectList[(projectIndex + 1) % projectList.length];
 
   const previous = useCallback(() => setActiveImage((index) => (index - 1 + gallery.length) % gallery.length), [gallery.length]);
   const next = useCallback(() => setActiveImage((index) => (index + 1) % gallery.length), [gallery.length]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") { if (fullscreen) setFullscreen(false); else onClose(); }
       if (gallery.length > 1 && event.key === "ArrowLeft") previous();
       if (gallery.length > 1 && event.key === "ArrowRight") next();
     };
@@ -50,7 +54,7 @@ function Dossier({ project, onClose }: { project: Project; onClose: () => void }
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [gallery.length, next, onClose, previous]);
+  }, [fullscreen, gallery.length, next, onClose, previous]);
 
   return (
     <div className="fixed inset-0 z-[60] overflow-y-auto bg-black/85 p-2 py-4 backdrop-blur-sm sm:p-5 sm:py-8" onMouseDown={onClose}>
@@ -68,10 +72,11 @@ function Dossier({ project, onClose }: { project: Project; onClose: () => void }
           <section aria-label="Project screenshot gallery" className="min-w-0">
             <div className="relative aspect-video overflow-hidden border-2 border-line bg-panel-2">
               {current ? (
-                <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(min-width: 1024px) 65vw, 100vw" className="object-contain" unoptimized />
+                <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(min-width: 1024px) 65vw, 100vw" onClick={() => setFullscreen(true)} className="cursor-zoom-in object-contain" unoptimized />
               ) : (
                 <div className="flex h-full items-center justify-center font-mono text-sm text-muted">Screenshots not supplied for this project.</div>
               )}
+              {current && <button type="button" onClick={() => setFullscreen(true)} className="absolute left-3 top-3 border border-white/70 bg-black/80 px-3 py-2 font-mono text-[0.65rem] uppercase text-white transition hover:bg-lime hover:text-black" aria-label="View screenshot full screen">Expand image ⛶</button>}
               {gallery.length > 1 && (
                 <>
                   <button type="button" onClick={previous} aria-label="Previous screenshot" className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center border-2 border-white/70 bg-black/75 text-xl text-white shadow-lg transition hover:bg-lime hover:text-black">‹</button>
@@ -118,6 +123,33 @@ function Dossier({ project, onClose }: { project: Project; onClose: () => void }
           <List title="Known limitations and trade-offs" items={project.limitations} />
         </div>
       </article>
+
+      {fullscreen && current && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/95 p-3 backdrop-blur-md sm:p-8" role="dialog" aria-modal="true" aria-label={`Full-screen image: ${current.label}`} onMouseDown={() => setFullscreen(false)}>
+          <div className="relative flex h-full w-full max-w-[96vw] flex-col items-center justify-center" onMouseDown={(event) => event.stopPropagation()}>
+            <div className="relative min-h-0 w-full flex-1">
+              <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="100vw" className="cursor-zoom-out object-contain" unoptimized />
+            </div>
+            <div className="flex w-full items-center justify-between gap-3 pt-3 font-mono text-xs text-white">
+              <span className="min-w-0 truncate">{current.label}</span>
+              <span className="shrink-0">{String(activeImage + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</span>
+              <button type="button" onClick={() => setFullscreen(false)} className="shrink-0 border border-white/60 px-3 py-2 uppercase hover:bg-white hover:text-black">Close ×</button>
+            </div>
+            {gallery.length > 1 && (
+              <>
+                <button type="button" onClick={previous} aria-label="Previous screenshot" className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center border-2 border-white/70 bg-black/80 text-2xl text-white hover:bg-lime hover:text-black sm:left-4">‹</button>
+                <button type="button" onClick={next} aria-label="Next screenshot" className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center border-2 border-white/70 bg-black/80 text-2xl text-white hover:bg-lime hover:text-black sm:right-4">›</button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+      <button type="button" onClick={() => onProjectChange(previousProject)} aria-label={`Previous project: ${previousProject.name}`} className="fixed left-2 top-1/2 z-[90] flex -translate-y-1/2 items-center gap-2 border-2 border-white/70 bg-black/90 px-2 py-3 font-mono text-xs uppercase text-white shadow-xl transition hover:border-lime hover:bg-lime hover:text-black disabled:opacity-40 sm:left-4 sm:px-3" disabled={projectList.length < 2}>
+        <span aria-hidden="true" className="text-xl">‹</span><span className="hidden max-w-28 text-left sm:block">Previous<br />{previousProject.name}</span>
+      </button>
+      <button type="button" onClick={() => onProjectChange(nextProject)} aria-label={`Next project: ${nextProject.name}`} className="fixed right-2 top-1/2 z-[90] flex -translate-y-1/2 items-center gap-2 border-2 border-white/70 bg-black/90 px-2 py-3 font-mono text-xs uppercase text-white shadow-xl transition hover:border-lime hover:bg-lime hover:text-black disabled:opacity-40 sm:right-4 sm:px-3" disabled={projectList.length < 2}>
+        <span className="hidden max-w-28 text-right sm:block">Next<br />{nextProject.name}</span><span aria-hidden="true" className="text-xl">›</span>
+      </button>
     </div>
   );
 }
@@ -193,7 +225,7 @@ export default function Projects() {
           ))}
         </ul>
       ) : <p className="mt-8 border-2 border-dashed border-line p-8 text-center text-muted">No projects match those filters. Try a broader search.</p>}
-      {active && <Dossier key={active.slug} project={active} onClose={close} />}
+      {active && <Dossier key={active.slug} project={active} projectList={featuredProjects} onProjectChange={setActive} onClose={close} />}
     </section>
   );
 }
