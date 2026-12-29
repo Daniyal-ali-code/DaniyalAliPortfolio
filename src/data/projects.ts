@@ -9,7 +9,7 @@ export type Project = {
   live?: string;
   image?: string;
   imageAlt?: string;
-  gallery: { src: string; alt: string; label: string }[];
+  gallery?: { src: string; alt: string; label: string }[];
   role: string;
   problem: string;
   architecture: string;
