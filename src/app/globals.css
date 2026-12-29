@@ -167,3 +167,46 @@ html[data-view="recruiter"] .brut-btn { box-shadow: none; }
 html[data-motion="reduce"]::view-transition-group(root),
 html[data-motion="reduce"]::view-transition-old(root),
 html[data-motion="reduce"]::view-transition-new(root) { animation: none !important; }
+
+
+/* Game-inspired motion: subtle scroll reveals and responsive arcade feedback. */
+@keyframes game-section-enter {
+  from { opacity: 0; transform: translateY(26px) scale(.99); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@supports (animation-timeline: view()) {
+  .game-reveal {
+    animation: game-section-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+.brut-card {
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms ease, border-color 220ms ease;
+}
+.tag { transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.education-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-cyan);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1);
+}
+.education-card:hover::after { transform: scaleY(1); }
+.education-result { transition: text-shadow 200ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .brut-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 0 var(--color-lime);
+    border-color: var(--color-cyan);
+  }
+  .education-card:hover .education-result { text-shadow: 0 0 12px color-mix(in srgb, var(--color-lime) 65%, transparent); }
+  .tag:hover { color: var(--color-text); border-color: var(--color-cyan); background: var(--color-panel-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-reveal { animation: none !important; }
+  .brut-card, .tag, .education-card::after, .education-result { transition: none !important; }
+}
