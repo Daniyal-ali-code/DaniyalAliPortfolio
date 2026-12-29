@@ -66,11 +66,12 @@ export default function SnakeGame() {
         context.fillStyle = index === 0 ? "#37e6f5" : "#c6ff3d";
         context.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2);
       });
-      if (!current.started || !current.alive) {
+      if (!current.started || !current.alive || status === "paused") {
         context.fillStyle = "#f3f1ea";
         context.font = "bold 14px ui-monospace,monospace";
         context.textAlign = "center";
-        context.fillText(current.alive ? "PRESS START TO PLAY" : "GAME OVER - RESTART", W / 2, H / 2 + 5);
+        const message = !current.alive ? "GAME OVER - PLAY AGAIN" : status === "paused" ? "PAUSED" : "PRESS START TO PLAY";
+        context.fillText(message, W / 2, H / 2 + 5);
       }
       raf = requestAnimationFrame(draw);
     };
@@ -138,6 +139,13 @@ export default function SnakeGame() {
     setStatus("playing");
     canvas.current?.focus();
   };
+  const pause = () => {
+    if (status === "playing") setStatus("paused");
+    else if (status === "paused") {
+      setStatus("playing");
+      canvas.current?.focus();
+    }
+  };
   const steer = (x, y) => {
     const current = game.current;
     if (x !== -current.dir.x || y !== -current.dir.y) current.next = { x, y };
@@ -147,20 +155,22 @@ export default function SnakeGame() {
     <section aria-labelledby="snake-title" className="mx-auto max-w-6xl px-4 py-4">
       <p className="hud-label">Game 02 / Snake</p>
       <h2 id="snake-title" className="section-title mt-3">Snake</h2>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:items-start">
+      <p className="mt-4 max-w-2xl text-muted">Eat the food and avoid walls and your own tail. Move with arrow keys or WASD; use the direction pad on mobile.</p>
+      <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:items-start">
         <div className="brut-card arcade-game-board p-3">
           <canvas ref={canvas} width={W} height={H} tabIndex={0} aria-label="Snake arcade game. Focus the board and use arrow keys or WASD." className="arcade-game-canvas touch-none border-2 border-line outline-none focus-visible:border-cyan"/>
         </div>
         <aside className="brut-card space-y-5 p-6">
-          <p className="hud-label">Player / Status: {status === "over" ? "Game over" : status === "playing" ? "Running" : "Ready"}</p>
+          <p className="hud-label">Player / Status: {status === "over" ? "Game over" : status === "playing" ? "Running" : status === "paused" ? "Paused" : "Ready"}</p>
           <dl className="grid grid-cols-2 gap-4 font-mono sm:grid-cols-3">
             <div><dt className="hud-label">Score</dt><dd className="mt-1 text-2xl text-lime">{score}</dd></div>
             <div><dt className="hud-label">Best</dt><dd className="mt-1 text-2xl text-cyan">{high}</dd></div>
             <div className="col-span-2 sm:col-span-1"><dt className="hud-label">Length</dt><dd className="mt-1 text-2xl text-text">{game.current.snake.length}</dd></div>
           </dl>
           <div className="flex flex-wrap gap-3">
-            <button type="button" className="brut-btn brut-btn-primary" onClick={start}>{status === "playing" ? "Playing" : status === "over" ? "Play again" : "Start game"}</button>
-            <button type="button" className="brut-btn" onClick={reset}>Reset</button>
+            <button type="button" className="brut-btn brut-btn-primary" onClick={start}>{status === "over" ? "Play again" : status === "paused" ? "Resume" : status === "playing" ? "Playing" : "Start game"}</button>
+            <button type="button" className="brut-btn" onClick={pause} disabled={status !== "playing" && status !== "paused"}>{status === "paused" ? "Resume" : "Pause"}</button>
+            <button type="button" className="brut-btn" onClick={reset}>Restart</button>
           </div>
           <div className="mx-auto grid w-36 grid-cols-3 gap-1 sm:hidden" aria-label="Touch controls">
             <span/><button type="button" className="brut-btn justify-center" onClick={() => steer(0, -1)}>↑</button><span/>
@@ -168,8 +178,7 @@ export default function SnakeGame() {
             <button type="button" className="brut-btn justify-center" onClick={() => steer(0, 1)}>↓</button>
             <button type="button" className="brut-btn justify-center" onClick={() => steer(1, 0)}>→</button>
           </div>
-          <p className="font-mono text-xs text-muted">Focus the board, then use arrow keys or WASD. On mobile, use the direction pad. Eat the food and avoid walls and your own tail.</p>
-        </aside>
+                  </aside>
       </div>
     </section>
   );
