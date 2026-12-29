@@ -17,14 +17,14 @@ export default function PortfolioContent() {
         return <RecruiterView />;
     return (<>
       <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Achievements />
-      <GitHub />
-      <Contact />
-      <Arcade />
+      <div className="game-reveal"><About /></div>
+      <div className="game-reveal"><Skills /></div>
+      <div className="game-reveal"><Projects /></div>
+      <div className="game-reveal"><Experience /></div>
+      <div className="game-reveal"><Achievements /></div>
+      <div className="game-reveal"><GitHub /></div>
+      <div className="game-reveal"><Contact /></div>
+      <div className="game-reveal"><Arcade /></div>
       <Footer />
     </>);
 }
