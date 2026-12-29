@@ -1,6 +1,6 @@
 "use client";
 import { useSettings } from "@/lib/settings";
-import { playSfx, MUSIC_TRACKS } from "@/lib/audio";
+import { playSfx, MUSIC_TRACKS, startMusic, stopMusic } from "@/lib/audio";
 import { useState } from "react";
 function Toggle({ label, hint, checked, onChange }) {
     return (<label className="flex cursor-pointer items-center justify-between gap-4 border-b-2 border-line py-4">
@@ -57,7 +57,7 @@ export default function SettingsPanel() {
         <Toggle label="Sound effects" hint="Clicks, hover ticks and game sounds, all generated in the browser" checked={settings.sfx} onChange={(v) => { update({ sfx: v }); if (v)
         setTimeout(() => playSfx("toggle"), 30); }}/>
         <Slider label="Sound effects volume" value={settings.sfxVolume} disabled={!settings.sfx} onChange={(v) => update({ sfxVolume: v })}/>
-        <Toggle label="Background music" hint="Original browser-generated arcade music. Playback starts only when enabled." checked={settings.music} onChange={(v) => update({ music: v })}/>
+        <Toggle label="Background music" hint="Original arcade soundtrack. Playback starts only when you enable it here." checked={settings.music} onChange={(v) => { if (v) startMusic(settings.musicTrack); else stopMusic(); update({ music: v }); }}/>
         <label className="block border-b-2 border-line py-4 font-bold" htmlFor="settings-music-track">Soundtrack
           <select id="settings-music-track" value={settings.musicTrack} onChange={(e) => update({ musicTrack: e.target.value })} className="mt-2 block w-full border-2 border-line bg-panel-2 p-3 font-mono text-sm text-text">
             {MUSIC_TRACKS.map((track) => <option key={track.id} value={track.id}>{track.name}</option>)}
