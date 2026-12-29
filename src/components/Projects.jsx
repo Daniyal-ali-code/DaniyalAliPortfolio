@@ -120,13 +120,13 @@ function Dossier({ project, projectList, onClose, onProjectChange }) {
 
       {fullscreen && current && (<div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/95 p-3 backdrop-blur-md sm:p-8" role="dialog" aria-modal="true" aria-label={`Full-screen image: ${current.label}`} onMouseDown={() => setFullscreen(false)}>
           <div className="relative flex h-full w-full max-w-[96vw] flex-col items-center justify-center" onMouseDown={(event) => event.stopPropagation()}>
+            <button type="button" onClick={() => setFullscreen(false)} aria-label="Close full-screen image" title="Close image" className="absolute right-0 top-0 z-10 grid size-11 place-items-center border-2 border-white/70 bg-black/85 text-2xl text-white shadow-lg transition hover:border-lime hover:bg-lime hover:text-black">×</button>
             <div className="relative min-h-0 w-full flex-1">
               <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="100vw" className="cursor-zoom-out object-contain" unoptimized/>
             </div>
             <div className="flex w-full items-center justify-between gap-3 pt-3 font-mono text-xs text-white">
               <span className="min-w-0 truncate">{current.label}</span>
               <span className="shrink-0">{String(activeImage + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</span>
-              <button type="button" onClick={() => setFullscreen(false)} className="shrink-0 border border-white/60 px-3 py-2 uppercase hover:bg-white hover:text-black">Close ×</button>
             </div>
             {gallery.length > 1 && (<>
                 <button type="button" onClick={previous} aria-label="Previous screenshot" className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center border-2 border-white/70 bg-black/80 text-2xl text-white hover:bg-lime hover:text-black sm:left-4">‹</button>
@@ -134,12 +134,14 @@ function Dossier({ project, projectList, onClose, onProjectChange }) {
               </>)}
           </div>
         </div>)}
-      <button type="button" onClick={() => onProjectChange(previousProject)} aria-label={`Previous project: ${previousProject.name}`} className="fixed left-2 top-1/2 z-[90] flex -translate-y-1/2 items-center gap-2 border-2 border-white/70 bg-black/90 px-2 py-3 font-mono text-xs uppercase text-white shadow-xl transition hover:border-lime hover:bg-lime hover:text-black disabled:opacity-40 sm:left-4 sm:px-3" disabled={projectList.length < 2}>
-        <span aria-hidden="true" className="text-xl">‹</span><span className="hidden max-w-28 text-left sm:block">Previous<br />{previousProject.name}</span>
-      </button>
-      <button type="button" onClick={() => onProjectChange(nextProject)} aria-label={`Next project: ${nextProject.name}`} className="fixed right-2 top-1/2 z-[90] flex -translate-y-1/2 items-center gap-2 border-2 border-white/70 bg-black/90 px-2 py-3 font-mono text-xs uppercase text-white shadow-xl transition hover:border-lime hover:bg-lime hover:text-black disabled:opacity-40 sm:right-4 sm:px-3" disabled={projectList.length < 2}>
-        <span className="hidden max-w-28 text-right sm:block">Next<br />{nextProject.name}</span><span aria-hidden="true" className="text-xl">›</span>
-      </button>
+      {!fullscreen && <>
+        <button type="button" onClick={() => onProjectChange(previousProject)} aria-label={`Previous project: ${previousProject.name}`} className="fixed left-2 top-1/2 z-[90] flex -translate-y-1/2 items-center gap-2 border-2 border-white/70 bg-black/90 px-2 py-3 font-mono text-xs uppercase text-white shadow-xl transition hover:border-lime hover:bg-lime hover:text-black disabled:opacity-40 sm:left-4 sm:px-3" disabled={projectList.length < 2}>
+          <span aria-hidden="true" className="text-xl">‹</span><span className="hidden max-w-28 text-left sm:block">Previous<br />{previousProject.name}</span>
+        </button>
+        <button type="button" onClick={() => onProjectChange(nextProject)} aria-label={`Next project: ${nextProject.name}`} className="fixed right-2 top-1/2 z-[90] flex -translate-y-1/2 items-center gap-2 border-2 border-white/70 bg-black/90 px-2 py-3 font-mono text-xs uppercase text-white shadow-xl transition hover:border-lime hover:bg-lime hover:text-black disabled:opacity-40 sm:right-4 sm:px-3" disabled={projectList.length < 2}>
+          <span className="hidden max-w-28 text-right sm:block">Next<br />{nextProject.name}</span><span aria-hidden="true" className="text-xl">›</span>
+        </button>
+      </>}
     </div>);
 }
 function Section({ title, children }) {
