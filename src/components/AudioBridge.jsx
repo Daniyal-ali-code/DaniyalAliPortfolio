@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useSettings } from "@/lib/settings";
-import { configureAudio, playSfx, startMusic, stopMusic } from "@/lib/audio";
+import { configureAudio, playSfx, startMusic, stopMusic, selectMusicTrack } from "@/lib/audio";
 // Connects saved settings to the audio engine and adds click and hover sounds app-wide.
 export default function AudioBridge() {
     const { settings } = useSettings();
@@ -9,20 +9,23 @@ export default function AudioBridge() {
         configureAudio({ sfx: settings.sfx, sfxVolume: settings.sfxVolume, musicVolume: settings.musicVolume });
     }, [settings.sfx, settings.sfxVolume, settings.musicVolume]);
     useEffect(() => {
+        selectMusicTrack(settings.musicTrack);
+    }, [settings.musicTrack]);
+    useEffect(() => {
         if (!settings.music) {
             stopMusic();
             return;
         }
         // Browsers only allow audio after a user gesture, so also try on the first interaction.
-        const start = () => startMusic();
-        startMusic();
+        const start = () => startMusic(settings.musicTrack);
+        startMusic(settings.musicTrack);
         window.addEventListener("pointerdown", start, { once: true });
         window.addEventListener("keydown", start, { once: true });
         return () => {
             window.removeEventListener("pointerdown", start);
             window.removeEventListener("keydown", start);
         };
-    }, [settings.music]);
+    }, [settings.music, settings.musicTrack]);
     useEffect(() => {
         const interactive = "button, a, input, select, label";
         let lastHover = 0;
