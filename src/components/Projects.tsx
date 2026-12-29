@@ -57,7 +57,7 @@ function Dossier({ project, projectList, onClose, onProjectChange }: { project: 
   }, [fullscreen, gallery.length, next, onClose, previous]);
 
   return (
-    <div className="fixed inset-0 z-[60] overflow-y-auto bg-black/85 p-2 py-4 backdrop-blur-sm sm:p-5 sm:py-8" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[60] overflow-y-auto bg-black/85 p-2 py-4 backdrop-blur-sm sm:p-5 sm:py-8" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <article role="dialog" aria-modal="true" aria-labelledby="dossier-title" className="brut-card mx-auto w-full max-w-6xl p-4 sm:p-7 lg:p-9" onMouseDown={(event) => event.stopPropagation()}>
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0">
