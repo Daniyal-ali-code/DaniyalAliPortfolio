@@ -9,6 +9,7 @@ export type Project = {
   live?: string;
   image?: string;
   imageAlt?: string;
+  gallery: { src: string; alt: string; label: string }[];
   role: string;
   problem: string;
   architecture: string;
@@ -29,6 +30,11 @@ export const projects: Project[] = [
     live: "https://fixmyarea-pk.vercel.app/",
     image: "/projects/fixmyarea-home.png",
     imageAlt: "FixMyArea home page on desktop",
+    gallery: [
+      { src: "/projects/fixmyarea-map.webp", alt: "FixMyArea interactive map with report markers", label: "Interactive map" },
+      { src: "/projects/fixmyarea-report.webp", alt: "FixMyArea issue submission form", label: "Report submission" },
+      { src: "/projects/fixmyarea-analytics.webp", alt: "FixMyArea city analytics dashboard", label: "City analytics" },
+    ],
     role: "Project group leader and developer on an academic team project.",
     problem: "Residents often have no structured way to report local problems, share their location, or see whether anything has been done about them.",
     architecture: "A Next.js App Router application with Route Handlers as its API, PostgreSQL through Supabase, JWT sessions in httpOnly cookies, and Leaflet for the map view.",
@@ -58,6 +64,14 @@ export const projects: Project[] = [
     tags: ["MongoDB", "Express", "React", "Node.js", "TypeScript", "Zod", "TanStack Query"],
     repo: "https://github.com/Daniyal-ali-code/Gatekeeper",
     live: "https://gatekeeper-mu-nine.vercel.app/",
+    image: "/projects/gatekeeper-landing.webp",
+    imageAlt: "Gatekeeper public landing page",
+    gallery: [
+      { src: "/projects/gatekeeper-landing.webp", alt: "Gatekeeper public landing page", label: "Product landing page" },
+      { src: "/projects/gatekeeper-user.webp", alt: "Gatekeeper standard user dashboard", label: "User dashboard" },
+      { src: "/projects/gatekeeper-admin.webp", alt: "Gatekeeper admin dashboard", label: "Admin dashboard" },
+      { src: "/projects/gatekeeper-login.webp", alt: "Gatekeeper login interface", label: "Authentication" },
+    ],
     role: "Developer of this course assignment (Assignment 4: Secure Authentication and Role-Based Access Control).",
     problem: "Applications need to authenticate users and enforce different permissions for administrators, standard users and read-only viewers, with the server as the final authority.",
     architecture: "A MERN application in TypeScript. Express controllers, services and Mongoose models sit behind versioned routes. The React client uses role-based route guards, but the server makes every authorization decision.",
@@ -84,6 +98,13 @@ export const projects: Project[] = [
     featured: true,
     tags: ["C++17", "Qt 6", "Qt Graphics View", "CMake", "GCC"],
     repo: "https://github.com/Daniyal-ali-code/ProcessManagementSimulator",
+    image: "/projects/process-main.webp",
+    imageAlt: "Process Management Simulator main interface",
+    gallery: [
+      { src: "/projects/process-main.webp", alt: "Process Management Simulator main interface", label: "Simulator overview" },
+      { src: "/projects/process-states.webp", alt: "Process state visualization and scheduler controls", label: "Process states" },
+      { src: "/projects/process-comparison.webp", alt: "Process scheduling comparison interface", label: "Scheduling comparison" },
+    ],
     role: "Developer of this operating systems university project.",
     problem: "Process states and scheduling algorithms are hard to grasp from static diagrams alone.",
     architecture: "A C++17 desktop application with Qt 6 Widgets and Graphics View, built with CMake. Simulation logic is kept separate from the UI where possible.",
@@ -109,6 +130,13 @@ export const projects: Project[] = [
     featured: true,
     tags: ["Python", "MediaPipe", "TensorFlow Lite", "OpenCV", "CustomTkinter", "Faster-Whisper"],
     repo: "https://github.com/Daniyal-ali-code/gestify",
+    image: "/projects/gestify-recognition.webp",
+    imageAlt: "Gestify live hand gesture recognition interface",
+    gallery: [
+      { src: "/projects/gestify-recognition.webp", alt: "Gestify live hand gesture recognition interface", label: "Live recognition" },
+      { src: "/projects/gestify-custom.webp", alt: "Gestify custom gesture training interface", label: "Custom training" },
+      { src: "/projects/gestify-speech.webp", alt: "Gestify offline English speech to text interface", label: "Speech to text" },
+    ],
     role: "Co-developed with Ayesha Zafar.",
     problem: "Hand-gesture interfaces need reliable live tracking, and learners need a way to train custom gestures.",
     architecture: "A Python desktop application. MediaPipe provides hand landmarks, a TFLite keypoint classifier handles the ASL alphabet, custom gestures are trained in-app, and faster-whisper runs English speech-to-text offline.",
