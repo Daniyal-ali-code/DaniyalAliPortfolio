@@ -67,7 +67,6 @@ const plans = sourceFiles.map((sourcePath) => {
       jsx: ts.JsxEmit.Preserve,
       esModuleInterop: true,
       allowSyntheticDefaultImports: true,
-      importsNotUsedAsValues: ts.ImportsNotUsedAsValues.Remove,
       sourceMap: false,
       inlineSourceMap: false,
       removeComments: false
