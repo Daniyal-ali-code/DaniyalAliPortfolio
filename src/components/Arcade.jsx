@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { playSfx } from "@/lib/audio";
+import SnakeGame from "./SnakeGame";
+import PongGame from "./PongGame";
 const W = 480;
 const H = 320;
 const PAD_W = 84;
@@ -25,7 +27,7 @@ function makeBricks() {
     }
     return out;
 }
-export default function Arcade() {
+function BreakoutGame() {
     const canvasRef = useRef(null);
     const game = useRef({
         ball: { x: 0, y: 0, vx: 0, vy: 0 },
@@ -184,17 +186,12 @@ export default function Arcade() {
                 ctx.fillStyle = br.color;
                 ctx.fillRect(br.x, br.y, BW, BH);
             }
-            ctx.shadowColor = "#c6ff3d";
-            ctx.shadowBlur = 12;
             ctx.fillStyle = "#c6ff3d";
             ctx.fillRect(g.paddle, PAD_Y, PAD_W, PAD_H);
-            ctx.shadowColor = "#f3f1ea";
-            ctx.shadowBlur = 10;
             ctx.fillStyle = "#f3f1ea";
             ctx.beginPath();
             ctx.arc(g.ball.x, g.ball.y, R, 0, Math.PI * 2);
             ctx.fill();
-            ctx.shadowBlur = 0;
             const message = {
                 ready: "PRESS SPACE OR CLICK TO LAUNCH",
                 playing: "",
@@ -270,12 +267,10 @@ export default function Arcade() {
         over: "Game over",
         won: "Sector cleared",
     };
-    return (<section id="arcade" aria-labelledby="arcade-title" className="mx-auto max-w-6xl px-4 py-20">
-      <p className="hud-label">08 / Arcade</p>
-      <h2 id="arcade-title" className="section-title mt-3">Side quest</h2>
-      <p className="mt-4 max-w-2xl text-muted">
-        Break the sector, bricks first. Move with the mouse, touch, or the arrow keys once the game has focus. Space launches and pauses.
-      </p>
+    return (<section id="breakout-game" aria-labelledby="breakout-title" className="mx-auto max-w-6xl px-4 py-4">
+      <p className="hud-label">Game 01 / Breakout</p>
+      <h2 id="breakout-title" className="section-title mt-3">Breakout</h2>
+      <p className="mt-4 max-w-2xl text-muted">Clear every brick. Move with the mouse, touch, or arrow keys. Space launches and pauses.</p>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
         <div className="brut-card w-full max-w-[480px] p-3">
@@ -299,4 +294,34 @@ export default function Arcade() {
         </div>
       </div>
     </section>);
+}
+
+
+export default function Arcade() {
+  const [game, setGame] = useState("breakout");
+  const options = [
+    { id: "breakout", label: "01 / Breakout", detail: "Brick breaker" },
+    { id: "snake", label: "02 / Snake", detail: "Classic survival" },
+    { id: "pong", label: "03 / Pong", detail: "Player vs CPU" },
+  ];
+  return (
+    <section id="arcade" aria-labelledby="arcade-title" className="mx-auto max-w-6xl px-4 py-20">
+      <p className="hud-label">08 / Arcade</p>
+      <h2 id="arcade-title" className="section-title mt-3">Side quests</h2>
+      <p className="mt-4 max-w-2xl text-muted">Three classic arcade games. Switch games at any time; each runs independently.</p>
+      <div className="mt-8 grid gap-3 sm:grid-cols-3" role="group" aria-label="Choose an arcade game">
+        {options.map((option) => (
+          <button key={option.id} type="button" aria-pressed={game === option.id} onClick={() => setGame(option.id)} className={`arcade-game-choice text-left ${game === option.id ? "arcade-game-choice--active" : ""}`}>
+            <span className="block font-mono text-xs uppercase">{option.label}</span>
+            <span className="mt-1 block text-xs text-muted">{option.detail}</span>
+          </button>
+        ))}
+      </div>
+      <div className="mt-6">
+        {game === "breakout" && <BreakoutGame />}
+        {game === "snake" && <SnakeGame />}
+        {game === "pong" && <PongGame />}
+      </div>
+    </section>
+  );
 }
