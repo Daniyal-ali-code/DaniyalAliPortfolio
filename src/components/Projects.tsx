@@ -68,7 +68,7 @@ function Dossier({ project, onClose }: { project: Project; onClose: () => void }
           <section aria-label="Project screenshot gallery" className="min-w-0">
             <div className="relative aspect-video overflow-hidden border-2 border-line bg-panel-2">
               {current ? (
-                <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(min-width: 1024px) 65vw, 100vw" className="object-contain" />
+                <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(min-width: 1024px) 65vw, 100vw" className="object-contain" unoptimized />
               ) : (
                 <div className="flex h-full items-center justify-center font-mono text-sm text-muted">Screenshots not supplied for this project.</div>
               )}
@@ -85,7 +85,7 @@ function Dossier({ project, onClose }: { project: Project; onClose: () => void }
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
                 {gallery.map((item, index) => (
                   <button key={item.src} type="button" onClick={() => setActiveImage(index)} aria-label={`Show screenshot: ${item.label}`} aria-pressed={activeImage === index} className={`relative aspect-video overflow-hidden border-2 bg-panel-2 ${activeImage === index ? "border-lime ring-2 ring-lime/30" : "border-line opacity-70 hover:border-cyan hover:opacity-100"}`}>
-                    <Image src={item.src} alt="" fill sizes="(min-width: 640px) 20vw, 30vw" className="object-cover" />
+                    <Image src={item.src} alt="" fill sizes="(min-width: 640px) 20vw, 30vw" className="object-cover" unoptimized />
                   </button>
                 ))}
               </div>
