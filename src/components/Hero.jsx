@@ -33,7 +33,7 @@ export default function Hero() {
         </h1>
         <h2 className="section-title mt-8 text-[clamp(1.65rem,4vw,3.35rem)] leading-[0.98]">
           Building <span className="text-lime">software.</span>
-          <br />Solving real<br className="hidden sm:block" />-life problems.
+          <br />Solving real-life<br />problems.
         </h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">Computer Science undergraduate at Salim Habib University, building full-stack applications, systems software, and practical technology projects.</p>
         <p className="mt-3 font-mono text-sm text-cyan" aria-live="off">
