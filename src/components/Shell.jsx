@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from "react";
 import Boot from "./Boot";
 import Nav from "./Nav";
 import CommandPalette from "./CommandPalette";
-import AudioBridge from "./AudioBridge";
 import PWARegistration from "./PWARegistration";
 export default function Shell({ children, skipBoot = false, base = "" }) {
     const [booted, setBooted] = useState(skipBoot);
@@ -31,7 +30,6 @@ export default function Shell({ children, skipBoot = false, base = "" }) {
     }, []);
     return (<>
       <PWARegistration />
-      <AudioBridge />
       {!booted && <Boot onDone={onBooted}/>}
       <Nav base={base}/>
       <main id="main">{children}</main>
