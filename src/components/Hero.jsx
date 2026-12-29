@@ -24,13 +24,18 @@ export default function Hero() {
         return () => clearInterval(id);
     }, [reduced]);
     return (<section id="home" aria-labelledby="hero-title" className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
-      <div className="reveal">
+      <div className="reveal min-w-0">
         <p className="hud-label mb-5">{profile.location} · {profile.university}</p>
-        <h1 id="hero-title" className="section-title text-[clamp(2.6rem,8vw,6rem)]">
-          Building <span className="text-lime">software.</span>
-          <br />Solving real<br />problems.
+        <p className="mb-3 font-mono text-xs font-bold tracking-[0.22em] text-cyan sm:text-sm">SOFTWARE DEVELOPER / COMPUTER SCIENCE</p>
+        <h1 id="hero-title" className="font-display text-[clamp(3.7rem,11vw,8.5rem)] font-black uppercase leading-[0.78] tracking-[-0.075em]">
+          <span className="block text-text">DANIYAL</span>
+          <span className="mt-2 block text-lime">ALI<span className="text-cyan">.</span></span>
         </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted">{profile.intro}</p>
+        <h2 className="section-title mt-8 text-[clamp(1.65rem,4vw,3.35rem)] leading-[0.98]">
+          Building <span className="text-lime">software.</span>
+          <br />Solving real<br className="hidden sm:block" />-life problems.
+        </h2>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">Computer Science undergraduate at Salim Habib University, building full-stack applications, systems software, and practical technology projects.</p>
         <p className="mt-3 font-mono text-sm text-cyan" aria-live="off">
           {typed}<span className="cursor-blink">_</span>
         </p>
