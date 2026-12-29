@@ -1,6 +1,7 @@
 import "./globals.css";
 import { profile } from "@/data/profile";
 import { SettingsProvider } from "@/lib/settings";
+import AudioBridge from "@/components/AudioBridge";
 const siteUrl = "https://daniyal-ali-portfolio.vercel.app";
 export const metadata = {
     metadataBase: new URL(siteUrl),
@@ -29,7 +30,10 @@ export default function RootLayout({ children }) {
     return (<html lang="en">
       <body className="min-h-screen antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
-        <SettingsProvider>{children}</SettingsProvider>
+        <SettingsProvider>
+          <AudioBridge />
+          {children}
+        </SettingsProvider>
       </body>
     </html>);
 }
