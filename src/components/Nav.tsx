@@ -84,6 +84,7 @@ export default function Nav({ base = "" }: Props) {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2">
+          <a href="/settings" className="hidden items-center gap-1.5 rounded-full px-2 py-2 text-xs font-medium text-muted transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime sm:inline-flex" aria-label="Open audio, visual and arcade settings"><span aria-hidden="true">♫</span> Settings</a>
           <button
             type="button"
             onClick={toggleView}
@@ -131,7 +132,8 @@ export default function Nav({ base = "" }: Props) {
               </li>
             ))}
           </ul>
-          <div className="border-t border-line px-4 py-3 sm:hidden">
+          <div className="flex flex-wrap items-center gap-5 border-t border-line px-4 py-3 sm:hidden">
+            <a href="/settings" className="text-sm font-medium text-muted hover:text-lime"><span aria-hidden="true">♫</span> Audio &amp; game settings</a>
             <button type="button" onClick={toggleView} aria-pressed={settings.viewMode === "recruiter"} className="text-sm font-medium text-muted hover:text-lime">
               Switch to {settings.viewMode === "visual" ? "recruiter" : "visual"} view
             </button>
